@@ -108,6 +108,15 @@ code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 0.92em; c
 .table-wrap { max-width: 100%; overflow-x: auto; }
 @media screen and (max-width: 620px) { body { max-width: 100%; padding-left: 4vw; padding-right: 4vw; font-size: 10.5pt; } .toc { columns: 1; } table { font-size: 9.5pt; } }
 
+/* Выходные сведения на обороте титула и заключительный колофон. */
+.title .credits { text-align: center; font-size: 13pt; margin: 0 0 1.3em; }
+.title .credits span { font-size: 10pt; color: var(--soft); }
+.imprint { break-after: page; page-break-after: always; padding-top: 34mm; font-size: 10pt; }
+.imprint p { text-align: left; max-width: 120mm; margin-bottom: 1.2em; }
+.imprint .imprint-title { font-weight: bold; font-size: 12pt; }
+.colophon { break-before: page; page-break-before: always; padding-top: 15mm; font-size: 10pt; }
+.colophon p { text-align: left; max-width: 120mm; }
+
 /* Дополнительные правила курса: содержание, ссылки и обратный указатель. */
 .toc a, a.app-ref { color: var(--ink); text-decoration: none; }
 a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

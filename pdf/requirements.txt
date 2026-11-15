@@ -1,2 +1,4 @@
 weasyprint==65.1
 pypdf>=5,<7
+Pillow>=10,<14
+beautifulsoup4>=4.12,<5

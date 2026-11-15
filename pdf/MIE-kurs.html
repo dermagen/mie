@@ -108,6 +108,15 @@ code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 0.92em; c
 .table-wrap { max-width: 100%; overflow-x: auto; }
 @media screen and (max-width: 620px) { body { max-width: 100%; padding-left: 4vw; padding-right: 4vw; font-size: 10.5pt; } .toc { columns: 1; } table { font-size: 9.5pt; } }
 
+/* Выходные сведения на обороте титула и заключительный колофон. */
+.title .credits { text-align: center; font-size: 13pt; margin: 0 0 1.3em; }
+.title .credits span { font-size: 10pt; color: var(--soft); }
+.imprint { break-after: page; page-break-after: always; padding-top: 34mm; font-size: 10pt; }
+.imprint p { text-align: left; max-width: 120mm; margin-bottom: 1.2em; }
+.imprint .imprint-title { font-weight: bold; font-size: 12pt; }
+.colophon { break-before: page; page-break-before: always; padding-top: 15mm; font-size: 10pt; }
+.colophon p { text-align: left; max-width: 120mm; }
+
 /* Дополнительные правила курса: содержание, ссылки и обратный указатель. */
 .toc a, a.app-ref { color: var(--ink); text-decoration: none; }
 a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -126,12 +135,21 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </style>
 </head>
 <body>
-<div class="note"><span class="bt">Рабочая редакция</span><p>Уроки и примеры прошли первый редакторский просмотр, но отдельные объяснения и формы ещё требуют проверки. Некоторые формы даны как учебные варианты; дополнительные пояснения собраны в приложениях.</p></div>
 <div class="title">
+<p class="credits">П. Железнякова<br><span>Редактор Д. Магин</span></p>
 <p class="t1">Современный индоевропейский язык</p>
 <p class="t2">Вводный курс в двадцати шести уроках<br>с упражнениями, текстами для чтения и словарём</p>
 <p class="t3"><span class="ie">Двэнос Эуро̄па̄ё́м</span></p>
 <p class="t4">Славянизированная кириллическая орфография<br>на основе «A Grammar of Modern Indo-European» (indo-european.info)</p>
+</div>
+
+<div class="imprint">
+<p class="imprint-title">Современный индоевропейский язык</p>
+<p>Вводный курс в двадцати шести уроках<br>с упражнениями, текстами для чтения и словарём</p>
+<p>Автор: П. Железнякова<br>Редактор: Д. Магин</p>
+<p>Издательство «Малгил»<br>Санкт-Петербург, Фла · 2026</p>
+<p>На основе <i>A Grammar of Modern Indo-European</i>, третье издание: грамматика, тексты и словарь современного индоевропейского языка.</p>
+<p>Кириллическая орфография курса предназначена для русскоязычного читателя.</p>
 </div>
 
 <div class="tocpage">
@@ -271,7 +289,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <li><span class="ie">э</span> — всегда простой гласный [e] без всякой мягкости: <span class="ie">эсми</span> «я есть», <span class="ie">пэнч̆э</span> «пять», <span class="ie">эти</span> «и, также».</li>
 <li><span class="ie">е</span> — сочетание [й] с [э], то есть латинское <i>je</i>: <span class="ie">трэес</span> «три» ≈ [трэ́-йэс], <span class="ie">Де̄́ус</span> «небо, бог неба» начинается с [д-йэ̄].</li>
 </ul>
-<p>Таким образом, если вы видите <span class="ie">е</span> после согласной, это не просто мягкий согласный, как в русском, а согласный + [й] + [э]: <span class="ie">де</span> = <i>dje</i>. В русском похоже звучит <i>дье</i> в слове <i>платье</i>.</p>
+<p>Таким образом, если вы видите <span class="ie">е</span> после согласной, это не просто мягкий согласный, как в русском, а согласный + [й] + [э]: <span class="ie">те</span> = <i>tje</i>. В русском похоже звучит <i>тье</i> в слове <i>платье</i>, хотя русское <i>т</i> здесь мягкое.</p>
 
 <h3>1.3. Дифтонги</h3>
 <p><b>Дифтонг</b> — сочетание двух звуков, произносимых в одном слоге, например <span class="ie">ой</span> или <span class="ie">эу</span>. В латинской записи встречаются <i>oi, eu</i> и другие сочетания; их кириллическую запись показывает таблица.</p>
@@ -717,7 +735,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>6.3. Первые глагольные фразы</h3>
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-06-2">[прил. Ж]</a>.</p>
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-06-3">[прил. Ж]</a>.</p>
 <table class="pair">
 <tbody>
 <tr><td><span class="ie">Ӂэна̄ ка́нэти.</span></td><td>Женщина поёт.</td></tr>
@@ -931,11 +948,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-08-3">[прил. Ж]</a>.</p>
 
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-08-4">[прил. Ж]</a>.</p>
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-08-5">[прил. Ж]</a>.</p>
-
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-08-6">[прил. Ж]</a>.</p>
-
 <div class="vocab">
 <table class="vocab">
 <caption>Словарик урока 8</caption>
@@ -1018,7 +1030,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p class="ru">Новое селение находится у реки (букв. «в воде/при воде»). Женщина выходит из дома и несёт воду. Повозка женщины стоит у реки. Зимой снег одевает землю; вечером луна смотрит на реку. Женщина! Где Мария? — Она в лесу, видит (смотрит на) берёзы.</p>
 </div>
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-09-3">[прил. Ж]</a>.</p>
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-09-4">[прил. Ж]</a>.</p>
 <p>Местный падеж без предлога выражает время: <span class="ie">г̣эйма̄й</span> «зимой», <span class="ie">вэспрой</span> «вечером» — ср. лат. <i>vesperī</i> «вечером», рус. <i>зимой</i> (с творительным). Слово <span class="ie">вэспрос</span> «вечер» в словаре мужского рода и не относится к первому склонению; <span class="ie">вэспрой</span> здесь учебное образование по общей тематической модели, а не засвидетельствованная в проверенной строке словаря форма. Словарь печатает выражение <i>wesprom ēsúm</i> «добрый вечер» без акута в <i>wesprom</i>, но оно само по себе не доказывает местного падежа. Глагол <span class="ie">вэ́стрё̄</span> «одеваю» (от <span class="ie">вэстром</span> «одежда», лат. <i>vestis</i>).</p>
 
 <div class="vocab">
@@ -1096,7 +1107,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Вторая группа прилагательных имеет основу на <span class="ie">-у-</span> и склоняется по третьему склонению (урок 12). Женский род образуется суффиксом <span class="ie">-вя</span>: <span class="ie">сва̄ду́с</span>, ж. р. <span class="ie">сва̄двя</span>, ср. р. <span class="ie">сва̄ду́</span> «сладкий». Сюда относятся <span class="ie">лэг̣у́с</span> «лёгкий» (ст.-сл. <i>льгъкъ</i>, лат. <i>levis</i>), <span class="ie">тьну́с</span> «тонкий» (ст.-сл. <i>тьнъкъ</i>, лат. <i>tenuis</i>), <span class="ie">г̆ъру́с</span> «тяжёлый» (лат. <i>gravis</i>). Обратите внимание: славянские языки «надстроили» такие прилагательные суффиксом <i>-къ</i> (<i>льг-ъ-къ</i>), а латынь перевела их в основы на <i>-i-</i> (<i>levis, tenuis, gravis</i>).</p>
 
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-10-1">[прил. Ж]</a>.</p>
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-10-2">[прил. Ж]</a>.</p>
 
 <h3>10.4. Прилагательные цвета и качества</h3>
 <table class="wide">
@@ -1443,8 +1453,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Так же склоняются <span class="ie">нэб̣ос</span> «облако» (мн. <span class="ie">нэ́б̣эса</span>; ср. родственное ст.-сл. <i>небеса</i>), <span class="ie">гэнос</span> «род» (род. <span class="ie">гэ́нэсос</span> — лат. <i>generis</i> из *<i>genesis</i>), <span class="ie">опос</span> «труд» (лат. <i>opus, operis</i>), <span class="ie">вэтос</span> «время» (ср. рус. <i>ветхий</i> «старый, многолетний»), <span class="ie">аусос</span> «ухо» (род. <span class="ie">а́усэсос</span> — ст.-сл. <i>оушесе</i>). Русское <i>небеса, чудеса, словеса</i> — прямые наследники индоевропейских <i>s</i>-основ. Латинский переход <i>s</i> между гласными в <i>r</i> (<i>genus — generis, opus — operis</i>) — позднее италийское изменение.</p>
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-14-1">[прил. Ж]</a>.</p>
 
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-14-2">[прил. Ж]</a>.</p>
-
 <h3>14.2. Корневые имена</h3>
 <p>Корневые имена не имеют суффикса: окончание присоединяется прямо к корню. Их немного, но это очень употребительные слова. Часто в них чередуется гласный корня.</p>
 <table>
@@ -1464,7 +1472,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </table>
 <p>Сравните с латынью: <i>pes, pedis</i>; <i>rex, regis</i>; <i>vox, vocis</i>; <i>sal, salis</i>. В слове «нога» часто чередуются <span class="ie">под-</span> в прямых падежах и <span class="ie">пэд-</span> в косвенных; ср. рус. <i>под</i> «низ, основание» (из о-ступени) и лат. <i>ped-</i>.</p>
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-14-3">[прил. Ж]</a>.</p>
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-14-4">[прил. Ж]</a>.</p>
 
 <h3>14.3. Разносклоняемые: «вода» и «сердце»</h3>
 <p>Несколько древнейших существительных среднего рода имеют в именительном падеже основу на <i>-r</i>, а в косвенных — на <i>-n</i>. Такие слова называют <b>гетероклитиками</b>. Важнейшее — <span class="ie">водър</span> «вода»:</p>
@@ -1689,7 +1696,6 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 <p class="small">Подробнее <a class="app-ref" href="#note-lesson-17-1">[прил. Ж]</a>.</p>
-<p class="small">Подробнее <a class="app-ref" href="#note-lesson-17-2">[прил. Ж]</a>.</p>
 <p>Замечания. Славянское <i>девѧть</i> получило <i>д-</i> под влиянием <i>десѧть</i>; исконное <i>n-</i> видно в лат. <i>novem</i> и в MIE <span class="ie">нэвьн</span>. Славянские <i>пѧть, шесть</i> и др. — по происхождению существительные на <i>-ть</i> (*<i>penkʷti-</i> «пятёрка»). Словарь печатает «два» как <i>dwōu, dwāu, dwōu</i> без акутов; распределение этих словарных форм по родам здесь не утверждается. Грамматика даёт <i>dwōu, dwāi, dwoi</i> для мужского, женского и среднего рода соответственно; формы <span class="ie">два̄й</span> и <span class="ie">двой</span> показаны для сопоставления и их согласование со словарём требует проверки. Для «четыре» словарь печатает <i>qetwores</i> без акута и <i>qétesres</i> в той же заголовочной строке; родовое распределение этих двух заголовочных форм требует уточнения; <span class="ie">ч̆этворэс</span> читается по §3.3. «Восемь» — словарное <i>oktōu</i> без акута (<span class="ie">окто̄у</span>), а не прежнее курсное <i>oktō</i>.</p>
 
 <h3>17.2. Склонение числительных</h3>
@@ -1876,7 +1882,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>19.3. Другие атематические глаголы</h3>
 <p><span class="ie">вэлми</span> «хочу» (ст.-сл. <i>велѣти</i>, лат. <i>volo, vult</i>): <span class="ie">вэлми, вэлси, вэлти</span>, мн. <span class="ie">вълмэ́с, вълтэ́, вэ́льнти</span>. <span class="ie">б̣а̄ми</span> «говорю, сказываю» (ст.-сл. <i>баꙗти</i>, лат. <i>fari, fama</i>): <span class="ie">б̣а̄ми, б̣а̄си, б̣а̄ти</span>. <span class="ie">ӂ̣энми</span> «бью» (ст.-сл. <i>женѫ</i>, лат. <i>-fendo</i>): <span class="ie">ӂ̣энми, ӂ̣энси, ӂ̣энти</span>, мн. <span class="ie">г̣̆ьнмэ́с, г̣̆ьнтэ́, г̣̆ьннти</span>.</p>
-<p>Отдельно стоит <span class="ie">войда</span> «знаю» — формально это перфект «увидел» (урок 22), но по значению — настоящее время: <span class="ie">войда, войстха, войдэ, видмэ́, вистэ́, видэ̄́р</span>. Ст.-сл. <i>вѣдѣ</i> «знаю» — тот же древний перфект; ср. также <i>вѣмь</i>.</p>
+<p>Отдельно стоит <span class="ie">войда</span> «знаю» — формально это перфект «увидел» (урок 22), но по значению — настоящее время: <span class="ie">войда, войст̣а, войдэ, видмэ́, вистэ́, видэ̄́р</span>. Ст.-сл. <i>вѣдѣ</i> «знаю» — тот же древний перфект; ср. также <i>вѣмь</i>.</p>
 
 <h3>19.4. Глаголы с носовым инфиксом и с <span class="ie">-ск-</span></h3>
 <p>Некоторые глаголы образуют основу настоящего времени особыми суффиксами:</p>
@@ -2071,14 +2077,14 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <ul>
 <li><b>удвоением</b> корня (с гласным <span class="ie">э</span>): <span class="ie">мэ-мон-</span> «помнить»;</li>
 <li><b>о-ступенью</b> корня в единственном числе и нулевой ступенью во множественном;</li>
-<li>особыми <b>перфектными окончаниями</b>: <span class="ie">-а, -тха, -э, -мэ́, -тэ́, -э̄́р</span>.</li>
+<li>особыми <b>перфектными окончаниями</b>: <span class="ie">-а, -т̣а, -э, -мэ́, -тэ́, -э̄́р</span>.</li>
 </ul>
 <table>
 <caption>Таблица 37. Перфект</caption>
 <thead><tr><th>Лицо</th><th><span class="ie">войда</span> «знаю»</th><th><span class="ie">мэ́мона</span> «помню»</th><th><span class="ie">гэ́гона</span> «родился, существую»</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">войд<b>а</b></span></td><td><span class="ie">мэ́мон<b>а</b></span></td><td><span class="ie">гэ́гон<b>а</b></span></td></tr>
-<tr><th>2 л. ед.</th><td><span class="ie">войс<b>тха</b></span></td><td><span class="ie">мэ́мон<b>тха</b></span></td><td><span class="ie">гэ́гон<b>тха</b></span></td></tr>
+<tr><th>2 л. ед.</th><td><span class="ie">войс<b>т̣а</b></span></td><td><span class="ie">мэ́мон<b>т̣а</b></span></td><td><span class="ie">гэ́гон<b>т̣а</b></span></td></tr>
 <tr><th>3 л. ед.</th><td><span class="ie">войд<b>э</b></span></td><td><span class="ie">мэ́мон<b>э</b></span></td><td><span class="ie">гэ́гон<b>э</b></span></td></tr>
 <tr><th>1 л. мн.</th><td><span class="ie">вид<b>мэ́</b></span></td><td><span class="ie">мэмьн<b>мэ́</b></span></td><td><span class="ie">гэгьн<b>мэ́</b></span></td></tr>
 <tr><th>2 л. мн.</th><td><span class="ie">вис<b>тэ́</b></span></td><td><span class="ie">мэмьн<b>тэ́</b></span></td><td><span class="ie">гэгьн<b>тэ́</b></span></td></tr>
@@ -2597,7 +2603,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <thead><tr><th>Лицо</th><th>Первичные атемат.</th><th>Первичные темат.</th><th>Вторичные</th><th>Медиальные темат. (наст.)</th><th>Перфект</th></tr></thead>
 <tbody>
 <tr><th>1 ед.</th><td><span class="ie">-ми</span></td><td><span class="ie">-о̄</span></td><td><span class="ie">-м, -ом</span></td><td><span class="ie">-ар</span></td><td><span class="ie">-а</span></td></tr>
-<tr><th>2 ед.</th><td><span class="ie">-си</span></td><td><span class="ie">-эси</span></td><td><span class="ie">-с, -эс</span></td><td><span class="ie">-эсор</span></td><td><span class="ie">-тха</span></td></tr>
+<tr><th>2 ед.</th><td><span class="ie">-си</span></td><td><span class="ie">-эси</span></td><td><span class="ie">-с, -эс</span></td><td><span class="ie">-эсор</span></td><td><span class="ie">-т̣а</span></td></tr>
 <tr><th>3 ед.</th><td><span class="ie">-ти</span></td><td><span class="ie">-эти</span></td><td><span class="ie">-т, -эт</span></td><td><span class="ie">-этор</span></td><td><span class="ie">-э</span></td></tr>
 <tr><th>1 мн.</th><td><span class="ie">-мэс</span></td><td><span class="ie">-омос</span></td><td><span class="ie">-мэ, -омо</span></td><td><span class="ie">-омэсд̣а</span></td><td><span class="ie">-мэ́</span></td></tr>
 <tr><th>2 мн.</th><td><span class="ie">-тэ</span></td><td><span class="ie">-этэ</span></td><td><span class="ie">-тэ, -этэ</span></td><td><span class="ie">-эд̣вэ</span></td><td><span class="ie">-тэ́</span></td></tr>
@@ -2858,7 +2864,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <ol>
 <li><span class="ie">вэ́д̣сё̄, вэ́д̣сеси, вэ́д̣сети, вэ́д̣сёмос, вэ́д̣сетэ, вэ́д̣сёнти</span>; <span class="ie">ка́нсё̄, ка́нсеси, ка́нсети, ка́нсёмос, ка́нсетэ, ка́нсёнти</span>.</li>
 <li>Я знаю, кто ты. Я помню мать. Завтра мы будем пахать (вспашем) поле. Гость принесёт вино. Я буду здесь.</li>
-<li><span class="ie">Понтим видмэ́. Ан мэ́монтха патэръм? Крас эквом ад ак̆а̄м вэ́д̣сё̄. Ка́нсёнти. Домой э́сетэ.</span></li>
+<li><span class="ie">Понтим видмэ́. Ан мэ́монт̣а патэръм? Крас эквом ад ак̆а̄м вэ́д̣сё̄. Ка́нсёнти. Домой э́сетэ.</span></li>
 <li>Аорист представляет действие в целом («увидел»); перфект <span class="ie">войда</span> выражает состояние в настоящем («знаю»).</li>
 </ol>
 
@@ -4683,5 +4689,14 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p id="prayer-food"><b>4. Молитва.</b> Традиционный молитвенный текст приведён для узнавания, а не как дословный перевод каждой строки. <span class="ie">пи́тум но́стэром</span> — «нашу пищу», <span class="ie">но́стэра ма́ла</span> — «наши злые дела», <span class="ie">а́лёб̣ос</span> — «другим», <span class="ie">эг̣с ма́ло̄д вэ́д̣э</span> — «выведи из зла», <span class="ie">э́сто̄д</span> — «да будет». Винительный <span class="ie">пи́тум</span> применяет учебную модель; местоименная и падежная морфология отдельных строк тоже требуют проверки.</p>
 <p><b>5. Пословицы.</b> Для «Иду туда, не знаю куда» прежде предлагался перевод с глаголом «следовать»; его форма и управление требуют отдельного решения, поэтому в основной перечень готовых переводов он пока не включён.</p>
 
+
+<div class="colophon">
+<p><b>Современный индоевропейский язык</b><br>Вводный курс в двадцати шести уроках</p>
+<p>Автор — П. Железнякова<br>Редактор — Д. Магин</p>
+<p>Книга набрана шрифтами Cambria и Calibri; для отдельных знаков использован Tinos. Кириллическая запись приспособлена для изучения современного индоевропейского языка.</p>
+<p>Издательство «Малгил»<br>Санкт-Петербург, Фла · 2026</p>
+</div>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5abb9486ca6910b',t:'MTc5NDcxOTE1Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5abb9486ca6910b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
