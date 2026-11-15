@@ -4,7 +4,7 @@
 """
 import json, re, sys, unicodedata
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[1]  # src2/ -> корень репозитория
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'lexicon'/'course_audit')]
 from working_to_miesl import parse
 from explicit_stress_renderer import to_new
