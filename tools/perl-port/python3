@@ -1,0 +1,187 @@
+#!/usr/bin/perl
+# Перенос на Perl модулей, которые вызывает src3/build.pl через python3 (для машины без Python):
+#   working_to_miesl.parse + explicit_stress_renderer.to_new + правки src3/course_transcription.py,
+#   src3/thin_display_accents.py (v3).
+# Использование (Git Bash):  PATH="$PWD/tools/perl-port:$PATH" perl src3/build.pl
+# Канонический конвейер — Python; при изменении .py-модулей этот файл нужно синхронизировать.
+use strict; use warnings; use utf8;
+use JSON::PP; use Unicode::Normalize qw(NFC NFD);
+binmode STDOUT, ':utf8'; binmode STDERR, ':utf8';
+my ($ACUTE, $MACRON, $BREVE, $DOT) = ("\x{301}", "\x{304}", "\x{306}", "\x{323}");
+my %NEW_VOWEL = (a=>'а', e=>'э', i=>'и', o=>'о', u=>'у', 'ə'=>'ә');
+my %NEW_IOT = (a=>'я', e=>'е', o=>'ё', u=>'ю');
+my %ASP = (bh=>"б$DOT", dh=>"д$DOT", gh=>"г$DOT", th=>"т$DOT", kh=>"к$DOT", Gh=>"з$DOT");
+my %PLAIN = (p=>'п', t=>'т', k=>'к', b=>'б', d=>'д', g=>'г', s=>'с', m=>'м', n=>'н', r=>'р', l=>'л', w=>'в', h=>'х', f=>'ф', K=>'ҫ', G=>'з');
+my %PAL_Y = (k=>'ч', g=>'ж', gh=>"ж$DOT", kw=>"ч$BREVE", gw=>"ж$BREVE", gwh=>"ж$BREVE$DOT", K=>'ч', G=>'ж', Gh=>"ж$DOT");
+my %LF = (kw=>"ч$BREVE", gw=>"ж$BREVE", gwh=>"ж$BREVE$DOT");
+my %LB = (kw=>"к$BREVE", gw=>"г$BREVE", gwh=>"г$BREVE$DOT");
+my %SON = (r=>'р', l=>'л', m=>'м', n=>'н');
+my %S = (R=>'r', L=>'l', M=>'m', N=>'n');
+my @C = ((map { [$_, $_] } qw(gwh kw gw bh dh gh th kh Gh K G)), map { [$_, $_] } split //, 'ptkbdgshmnlrwf');
+
+sub parse {
+  my $s = shift;
+  my @t; my $i = 0; my $n = length $s;
+  while ($i < $n) {
+    my $c = substr($s, $i, 1);
+    if ($c eq '~') { $i++; next }
+    if ($c eq '{' || $c eq '}') { push @t, ['|']; $i++; next }
+    if ($c eq '^') { die "внутренняя заглавная буква\n" if $i; $i++; next }
+    if ($c =~ /[aeiouə]/) {
+      $i++; my $st = 0;
+      if ($i < $n && substr($s, $i, 1) eq "'") { $st = 1; $i++ }
+      my $lng = 0;
+      if ($c ne 'ə' && $i < $n && substr($s, $i, 1) eq $c) { $lng = 1; $i++; if ($i < $n && substr($s, $i, 1) eq "'") { $st = 1; $i++ } }
+      push @t, ['V', $c, $lng, $st]; next;
+    }
+    if (exists $S{$c}) { $i++; my $st = 0; if ($i < $n && substr($s, $i, 1) eq "'") { $st = 1; $i++ } push @t, ['S', $S{$c}, $st]; next }
+    if ($c eq 'y') { push @t, ['Y']; $i++; next }
+    my $f = 0;
+    for my $p (@C) { if (substr($s, $i, length $p->[0]) eq $p->[0]) { push @t, ['C', $p->[1]]; $i += length $p->[0]; $f = 1; last } }
+    next if $f;
+    die "неизвестный знак '$c'\n";
+  }
+  for my $j (1 .. $#t) {
+    my $x = $t[$j]; my $p = $j - 1; $p-- while $p >= 0 && $t[$p][0] eq '|';
+    my $q = $j + 1; $q++ while $q <= $#t && $t[$q][0] eq '|';
+    my $pv = $p >= 0 ? $t[$p] : undef; my $nv = $q <= $#t ? $t[$q] : undef;
+    if ($x->[0] eq 'V' && $x->[1] =~ /^[iu]$/ && !$x->[2] && $pv && $pv->[0] eq 'V' && $pv->[1] ne $x->[1] && (!$nv || ($nv->[0] ne 'V' && $nv->[0] ne 'Y'))) {
+      if ($x->[3]) { $t[$p] = ['V', $pv->[1], $pv->[2], 1]; $t[$j] = ['V', $x->[1], $x->[2], 0] }
+      $t[$j] = ['Y'] if $x->[1] eq 'i';
+    }
+  }
+  return @t;
+}
+sub to_new {
+  my @t = @_; my $n = @t;
+  my $nxt = sub { my $j = $_[0] + 1; $j++ while $j < $n && $t[$j][0] eq '|'; $j };
+  my ($first) = grep { $t[$_][0] ne '|' } 0..$#t;
+  my (@u, %abs); my $prev = ''; my $i = 0;
+  while ($i < $n) {
+    my $x = $t[$i];
+    if ($x->[0] eq '|') { push @u, {t=>'|'}; $i++; next }
+    if ($x->[0] eq 'C') {
+      my $nm = $x->[1]; my $j = $nxt->($i); my $nt = $j < $n ? $t[$j] : undef;
+      if (exists $PAL_Y{$nm} && $nt && $nt->[0] eq 'Y') { push @u, {t=>$PAL_Y{$nm}}; $abs{$j} = 1 }
+      elsif (exists $LF{$nm}) { push @u, {t=> ($nt && $nt->[0] eq 'V' && $nt->[1] =~ /^[ei]$/) ? $LF{$nm} : $LB{$nm}} }
+      elsif (exists $ASP{$nm}) { push @u, {t=>$ASP{$nm}} }
+      else { push @u, {t=>$PLAIN{$nm} // die "согласный $nm\n"} }
+      $prev = 'C'; $i++; next;
+    }
+    if ($x->[0] eq 'Y') {
+      if ($abs{$i}) { $i++; next }
+      my $j = $nxt->($i); my $nt = $j < $n ? $t[$j] : undef;
+      if ($nt && $nt->[0] eq 'V' && exists $NEW_IOT{$nt->[1]}) {
+        push @u, {t=>'|'} for $i + 1 .. $j - 1;
+        push @u, {t=>$NEW_IOT{$nt->[1]} . ($nt->[2] ? $MACRON : ''), nuc=>1, st=>$nt->[3], yo=>$nt->[1] eq 'o'};
+        $prev = 'V'; $i = $j + 1; next;
+      }
+      push @u, {t=>'й'}; $prev = 'C'; $i++; next;
+    }
+    if ($x->[0] eq 'V') {
+      my ($b, $l, $st) = @$x[1..3];
+      my $nuc = !($b eq 'u' && !$l && $prev eq 'V' && !$st);
+      push @u, {t=>$NEW_VOWEL{$b} . ($l ? $MACRON : ''), nuc=>$nuc, st=>$st};
+      $prev = $nuc ? 'V' : 'C'; $i++; next;
+    }
+    if ($x->[0] eq 'S') {
+      my ($son, $st) = @$x[1, 2];
+      my $pre = (defined $first && $i == $first) ? 'ѥ' : ($son eq 'n' ? 'ь' : 'ъ');
+      push @u, {t=>$pre, nuc=>1, st=>$st}, {t=>$SON{$son}}; $prev = 'C'; $i++; next;
+    }
+  }
+  my $out = '';
+  for my $x (@u) { my $s = $x->{t}; $s .= $ACUTE if $x->{nuc} && $x->{st}; $out .= $s }   # affix=True: акут всегда
+  return $out;
+}
+sub word {
+  my ($s, $suffix) = @_;
+  my $cap = $s =~ /^\^/;
+  my $text = to_new(parse($s));
+  if ($suffix) { $text =~ s/^(\|*)ѥ(\|*)(.)/$1 . ($3 eq 'н' ? 'ь' : 'ъ') . $2 . $3/e }
+  if ($cap) { $text =~ s/^(\|*)(.)/$1\u$2/ }
+  my @m = map { $_ eq '{' ? '<b>' : '</b>' } grep { /[{}]/ } split //, $s;
+  my $cnt = () = $text =~ /\|/g; die "границы выделения потеряны: $s\n" unless $cnt == @m;
+  $text =~ s/\|/shift @m/e for 1 .. $cnt;
+  return NFC($text);
+}
+sub convert {
+  my $s = shift; my $out = ''; my $p = 0;
+  while ($s =~ /([A-Za-zə'{}^~]+)/g) {
+    my ($w, $a, $b) = ($1, $-[0], $+[0]);
+    my $suf = $a > 0 && substr($s, $a - 1, 1) eq '-';
+    $out .= substr($s, $p, $a - $p) . word($w, $suf); $p = $b;
+    pos($s) = $b;
+  }
+  return $out . substr($s, $p);
+}
+
+# ---------- прореживание акутов (перенос thin_display_accents.py v3) ----------
+my %VOW = map { $_ => 1 } split //, 'аэиоуыяеюә';
+my %SONR = map { $_ => 1 } split //, 'рлмн';
+my $WORD = qr/[А-Яа-яЁёѤѥӘәӁӂҪҫ\x{300}-\x{36f}]+/;
+sub simplify_span {
+  my $content = shift;
+  my $text = NFD($content);
+  my (@plain, @pos); my $p = 0;
+  while ($text =~ /<[^>]*>/g) { my ($a, $b) = ($-[0], $+[0]); for ($p .. $a - 1) { push @plain, substr($text, $_, 1); push @pos, $_ } $p = $b }
+  for ($p .. length($text) - 1) { push @plain, substr($text, $_, 1); push @pos, $_ }
+  my $plain = join '', @plain; my @rm;
+  while ($plain =~ /$WORD/g) {
+    my ($st, $en) = ($-[0], $+[0]);
+    next if ($st && substr($plain, $st - 1, 1) =~ /[-–—]/) || ($en < length $plain && substr($plain, $en, 1) =~ /[-–—]/);
+    my @cl;
+    for my $i ($st .. $en - 1) { my $ch = substr($plain, $i, 1); if ($ch =~ /\p{Mn}/ && @cl) { push @{$cl[-1][1]}, [$ch, $i] } else { push @cl, [lc $ch, []] } }
+    my $acc = 0; for (@cl) { $acc += grep { $_->[0] eq $ACUTE } @{$_->[1]} } next unless $acc == 1;
+    my (@nuc, @yo);
+    for my $j (0 .. $#cl) {
+      my ($b, $mk) = @{$cl[$j]}; my %d = map { $_->[0] => 1 } @$mk;
+      my $nb = $j < $#cl ? $cl[$j+1][0] : ''; my $pb = $j ? $cl[$j-1][0] : '';
+      if ($VOW{$b}) {
+        next if $b eq 'и' && $d{$BREVE};
+        my $pvow = $VOW{$pb} && !($pb eq 'и' && grep { $_->[0] eq $BREVE } @{$cl[$j-1][1]});
+        next if $b eq 'у' && $pvow && !$VOW{$nb} && $nb ne 'и';
+        push @nuc, $j; push @yo, $j if $b eq 'е' && $d{"\x{308}"};
+      } elsif ($b =~ /^[ъь]$/ && $SONR{$nb}) { push @nuc, $j }
+      elsif ($b eq 'ѥ' && $j == 0 && $SONR{$nb}) { push @nuc, $j }
+    }
+    next if !@nuc || @yo > 1;
+    my $pr = @yo ? $yo[0] : @nuc == 1 ? $nuc[-1] : $nuc[-2];
+    for (@{$cl[$pr][1]}) { push @rm, $pos[$_->[1]] if $_->[0] eq $ACUTE }
+  }
+  return ($content, 0) unless @rm;
+  substr($text, $_, 1, '') for sort { $b <=> $a } @rm;
+  return (NFC($text), scalar @rm);
+}
+sub thin {
+  my $f = shift;
+  open my $h, '<:utf8', $f or die; local $/; my $html = <$h>; close $h;
+  my @pc = split /(<h([124])\b[^>]*>.*?<\/h\2>)/s, $html;
+  my ($active, $keys, $cnt) = (1, 0, 0);
+  my $rep = sub { my $s = shift; $s =~ s{(<span class="ie">)(.*?)(</span>)}{ my ($t, $k) = simplify_span($2); $cnt += $k; "$1$t$3" }gse; $s };
+  my $l3 = sub { $_[0] =~ /Урок\s+(\d+)/ && $1 == 3 };
+  for (my $i = 0; $i < @pc; $i += 3) {
+    $pc[$i] = $rep->($pc[$i]) if $active;
+    next unless $i + 2 < @pc;
+    my ($hd, $lv) = ($pc[$i+1], $pc[$i+2]);
+    if ($lv eq '1') { ($active, $keys) = (1, 0) }
+    elsif ($lv eq '2') { $keys = $hd =~ /Приложение Б/; $active = !$l3->($hd) }
+    elsif ($lv eq '4' && $keys) { $active = !$l3->($hd) }
+    $pc[$i+1] = $rep->($hd) if $active;
+  }
+  my $out = ''; for (my $i = 0; $i < @pc; $i += 3) { $out .= $pc[$i] . ($i + 1 < @pc ? $pc[$i+1] : '') }
+  open $h, '>:utf8', $f or die; print $h $out; close $h;
+  print "Показ по §3.3: убрано $cnt избыточных акутов во всей книге, кроме урока 3.\n";
+}
+
+if (grep { /course_transcription\.py$/ } @ARGV) {
+  my $json = JSON::PP->new->ascii(1); $| = 1;
+  while (my $l = <STDIN>) {
+    my $src = $json->decode($l);
+    my $r = eval { convert($src) };
+    print $json->encode(defined $r ? {ok => $r} : {error => ($@ =~ s/\n$//r)}), "\n";
+  }
+  exit 0;
+}
+if (my ($f) = grep { /thin_display_accents\.py$/ } @ARGV) { my ($file) = grep { !/\.py$/ && !/^-/ } @ARGV; thin($file); exit 0 }
+die "неизвестный вызов: @ARGV\n";
