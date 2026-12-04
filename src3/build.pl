@@ -446,6 +446,10 @@ $body =~ s/<!--TOC-->/$toc/;
 
 die "Неразобранная разметка: $1\n" if $body =~ /(\[\[.{0,30}|\[=.{0,30}|\@\@.{0,30})/;
 
+# Подпись таблицы — отдельным абзацем перед ней: <caption> ограничен шириной таблицы,
+# и у узких таблиц подпись переносилась раньше края полосы.
+$body =~ s{<table\b([^>]*)>\s*<caption>(.*?)</caption>}{<p class="tcap">$2</p>\n<table$1>}gs;
+
 open my $tf, '<', "$dir/head.inc" or die; my $head = do { local $/; <$tf> };
 open my $o, '>', $outfile or die;
 print $o $head, $body, "</body>\n</html>\n";

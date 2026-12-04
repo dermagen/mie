@@ -50,6 +50,9 @@ h4 { font-size: 11pt; margin: 0.9em 0 0.35em 0; }
 /* Таблицы */
 table { border-collapse: collapse; margin: 0.6em 0 0.9em 0; font-size: 10pt; break-inside: avoid; page-break-inside: avoid; }
 caption { caption-side: top; text-align: left; font-weight: bold; padding: 0 0 0.25em 0; font-size: 10.5pt; }
+/* Подпись, вынесенная build.pl из таблицы: занимает ширину полосы, а не таблицы. */
+p.tcap { text-align: left; font-weight: bold; font-size: 10.5pt; margin: 0.6em 0 0.25em 0; hyphens: manual; -webkit-hyphens: manual; break-after: avoid; page-break-after: avoid; }
+p.tcap + table { margin-top: 0; }
 th, td { border: 0.6pt solid var(--rule); padding: 2.5pt 6pt; vertical-align: top; text-align: left; }
 thead th { background: var(--tint); font-family: "Calibri", "Arimo", "Arial", sans-serif; font-size: 9.5pt; }
 tbody th { font-weight: normal; font-family: "Calibri", "Arimo", "Arial", sans-serif; font-size: 9.5pt; background: #fafafa; white-space: nowrap; }
@@ -209,7 +212,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>В курсе двадцать шесть уроков и приложения. В уроках есть объяснения, примеры, словарики и упражнения. Ответы находятся в приложении Б, справочные таблицы — в приложении А, словарь MIE–русский и русско-MIE указатель — в приложениях В и Г.</p>
 
 <h3>Откуда взялся MIE</h3>
-<p>Многие современные языки родственны друг другу: когда-то у них был общий предок, который называют праиндоевропейским языком (Proto-Indo-European, сокращённо PIE). PIE — не один неизменный образец: исследователи описывают его ранние и поздние этапы, а для позднего этапа рассматривают и региональные варианты, например северные и южные. Их границы и особенности реконструируются по-разному. Записей на нём не сохранилось. Учёные сравнивают родственные слова и формы в разных языках и пытаются представить, как мог выглядеть их древний источник. Например, русское <i>мать</i> и латинское <i>mater</i> восходят к общему слову; в MIE оно выглядит так: <span class="ie">ма̄тэ̄́р</span> <span class="lat">(mātḗr)</span>.</p>
+<p>Многие современные языки родственны друг другу: когда-то у них был общий предок, который называют праиндоевропейским языком (Proto-Indo-European, сокращённо PIE). PIE — не один неизменный образец: исследователи описывают его ранние и поздние этапы, а для позднего этапа рассматривают и региональные варианты, например северные и южные. Их границы и особенности реконструируются по-разному. Записей на нём не сохранилось. Учёные сравнивают родственные слова и формы в разных языках и пытаются представить, как мог выглядеть их древний источник. Например, русское <i>мать</i> (<i>матерь</i>) и латинское <i>mater</i> восходят к общему слову; в MIE оно выглядит так: <span class="ie">ма̄тэ̄́р</span> <span class="lat">(mātḗr)</span>.</p>
 <p>На основе таких научных представлений испанский лингвист Карлос Кильес с соавторами предложил современный язык MIE и составил его грамматику и словарь. Этот курс использует их материалы, а для записи слов предлагает кириллицу. Сведения об источниках <a class="app-ref" href="#app-sources">[прил. Е]</a>.</p>
 
 <div class="note">
@@ -219,7 +222,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>Почему кириллица</h3>
 <p>В исходных материалах MIE записывается латинскими буквами. Здесь используется кириллица, чтобы русскоязычному читателю было легче освоить язык. Некоторые слова благодаря этому выглядят знакомо: <span class="ie">водър</span> «вода», <span class="ie">дэҫъм</span> «десять», <span class="ie">ҫлэвос</span> «слава», <span class="ie">зърно́м</span> «зерно».</p>
-<p>Кириллица выбрана так, чтобы слово было узнаваемым. Поэтому в ней есть чередования, привычные по русскому языку: <i>пеку — печёт</i>, <i>око — очи</i>, <i>дорогой — дороже</i> (уроки 6, 8, 18), а в некоторых корнях — учебные буквы <span class="ie">ҫ, з, з̣</span> (урок 2). Латинская запись MIE при этом восстанавливается однозначно. Для звуков, которых нет в привычной русской записи, используются дополнительные знаки. Например, черта над гласной показывает, что её нужно произносить долго, а точка под согласной обозначает придыхание — лёгкий выдох после звука. Все необходимые правила объясняются постепенно в уроках 1–3.</p>
+<p>Кириллица выбрана так, чтобы слово было узнаваемым. К словам MIE запись применяет тот же фонетический закон, что действовал в славянских языках: заднеязычные перед <i>e, i</i> и перед <i>j</i> смягчаются. Поэтому в формах одного слова возникают те же чередования, что в русском: <i>пеку — печёт</i>, <i>око — очи</i>, <i>дорогой — дороже</i> (уроки 6, 8, 18). Чередование получается по правилу из звукового состава самой формы, а не подбирается для слова отдельно, и латинская запись MIE восстанавливается однозначно. Кроме того, в некоторых корнях курс пишет учебные буквы <span class="ie">ҫ, з, з̣</span> (урок 2). Для звуков, которых нет в привычной русской записи, используются дополнительные знаки. Например, черта над гласной показывает, что её нужно произносить долго, а точка под согласной обозначает придыхание — лёгкий выдох после звука. Все необходимые правила объясняются постепенно в уроках 1–3.</p>
 
 <h3>Откуда берутся формы</h3>
 <p>Грамматика, тексты и словарь MIE составляют одно издание <a class="app-ref" href="#app-sources">[прил. Е]</a>. Словарь даёт для каждого слова исходную (словарную) форму, иногда ещё одну-две падежные. Все остальные формы — падежи, лица, времена — курс строит по таблицам Грамматики, как это делает и сама Грамматика. Поэтому форма в упражнении — применение правила, а не цитата из словаря: так же изучающий латынь склоняет слово, которое встретил в словаре только в именительном падеже.</p>
@@ -228,7 +231,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h3>Как работать с курсом</h3>
 <ul>
 <li>Проходите уроки по порядку: новые правила объясняются постепенно и закрепляются на примерах.</li>
-<li>Читайте так, как написано, буква за буквой. Запись сохраняет всё, что нужно для точного произношения MIE, но говорить на MIE не с кем, и курс учит прежде всего понимать устройство языка. Поэтому приблизительного чтения достаточно — так в польском <i>ł</i> можно читать как «в». Где написано «точнее», это для тех, кому интересна фонетика. Ударение может обозначаться знаком над гласной; если его нет, пользуйтесь правилом чтения из §3.3.</li>
+<li>Читайте так, как написано, буква за буквой. Запись сохраняет всё, что нужно для точного произношения MIE, но говорить на MIE не с кем, и курс учит прежде всего понимать устройство языка. Поэтому приблизительного чтения достаточно. Письмо часто хранит больше, чем нужно для чтения: польское <i>ł</i> сохраняет на письме старое твёрдое [л], хотя в современном литературном языке произносится как [w] — неслоговое [у], близкое к белорусскому <i>ў</i>. Где написано «точнее», это для тех, кому интересна фонетика. Ударение может обозначаться знаком над гласной; если его нет, пользуйтесь правилом чтения из §3.3.</li>
 <li>Выполняйте упражнения письменно и сверяйтесь с ответами в приложении Б.</li>
 <li>В словариках знак ◊ вводит сравнение со знакомым словом другого языка. Оно помогает запомнить новое слово, но не всегда означает доказанное родство.</li>
 <li>Если у слова или формы встречаются варианты, сначала запомните основной, приведённый в уроке. Подробности можно посмотреть позже.</li>
@@ -257,11 +260,11 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h2 id="s3"><span class="ln">Урок 1</span>Гласные, долгота и дифтонги</h2>
 
 <h3>1.1. Пять гласных и их долгота</h3>
-<p class="small">В некоторых словах встречается также буква <span class="ie">ә</span>: для учебного чтения её можно произносить как краткий неясный гласный, примерно как безударное <i>а</i> в русском слове <i>вода</i>.</p>
+<p class="small">В некоторых словах встречается также буква <span class="ie">ә</span>: для учебного чтения её можно произносить как краткий неясный гласный [ə] — как болгарское <i>ъ</i> (<i>път</i> «путь») или английское <i>a</i> в <i>about</i>.</p>
 <p>В MIE пять гласных: <i>a, e, i, o, u</i>. Каждая может быть краткой и долгой. Долгота гласных может различать слова и грамматические формы, поэтому её надо передавать на письме. Например, <span class="ie">нэвос</span> содержит краткие гласные, а <span class="ie">нэ̄</span> — долгий; это примеры долготы. И в латинской, и в новой кириллической записи долгота обозначается <b>макроном</b>: а̄, э̄, ӣ, о̄, ӯ.</p>
 
+<p class="tcap">Таблица 1. Гласные</p>
 <table class="letters">
-<caption>Таблица 1. Гласные</caption>
 <thead><tr><th>Латиница MIE</th><th>Кириллица</th><th>Произношение</th><th>Пример</th><th>Перевод</th></tr></thead>
 <tbody>
 <tr><td>a</td><td class="ie">а</td><td>как в <i>сад</i></td><td><span class="ie">агрос</span></td><td>поле</td></tr>
@@ -272,7 +275,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <tr><td>ī</td><td class="ie">ӣ</td><td>долгое [iː]</td><td><span class="ie">ӂӣво́с</span></td><td>живой</td></tr>
 <tr><td>o</td><td class="ie">о</td><td>всегда [о], без «аканья»</td><td><span class="ie">домос</span></td><td>дом</td></tr>
 <tr><td>ō</td><td class="ie">о̄</td><td>долгое [оː]</td><td><span class="ie">но̄мьн</span></td><td>имя</td></tr>
-<tr><td>u</td><td class="ie">у</td><td>как в <i>дух</i></td><td><span class="ie">юго́м</span></td><td>иго</td></tr>
+<tr><td>u</td><td class="ie">у</td><td>как в <i>дух</i></td><td><span class="ie">мэд̣у</span></td><td>мёд</td></tr>
 <tr><td>ū</td><td class="ie">ӯ</td><td>долгое [uː]</td><td><span class="ie">д̣ӯмо́с</span></td><td>дым</td></tr>
 </tbody>
 </table>
@@ -283,20 +286,20 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </div>
 <p class="small">Знак ударения ставится только там, где его нельзя угадать. Если знака нет, ударение падает на предпоследний слог: <span class="ie">домос</span> — [до́мос], <span class="ie">агрос</span> — [а́грос]; в односложном слове — на единственный слог. Подробно это правило разобрано в §3.3.</p>
 
-<p>Главное, к чему придётся привыкнуть русскому читателю, — <b>гласные не редуцируются</b>. Безударное <span class="ie">о</span> произносится как [о], а не [а]: <span class="ie">домос</span> — [до́мос], а не [до́мас]; безударное <span class="ie">э</span> — как [э], а не [и]. Так произносят гласные северные русские говоры, а также болгары, сербы, чехи и итальянцы.</p>
+<p>Если хотите читать ближе к звучанию MIE, учтите одно: <b>гласные не редуцируются</b>. Безударное <span class="ie">о</span> произносится как [о], а не [а]: <span class="ie">домос</span> — [до́мос], а не [до́мас]; безударное <span class="ie">э</span> — как [э], а не [и]. Так произносят гласные северные русские говоры, а также болгары, сербы, чехи и итальянцы.</p>
 
 <h3>1.2. Буквы э и е</h3>
 <p>Это ключевое различие всей орфографии.</p>
 <ul>
 <li><span class="ie">э</span> — всегда простой гласный [e] без всякой мягкости: <span class="ie">эсми</span> «я есть», <span class="ie">пэнч̆э</span> «пять», <span class="ie">эти</span> «и, также».</li>
-<li><span class="ie">е</span> — сочетание [й] с [э], то есть латинское <i>je</i>: <span class="ie">трэес</span> «три» ≈ [трэ́-йэс], <span class="ie">Де̄ус</span> «небо, бог неба» начинается с [д-йэ̄].</li>
+<li><span class="ie">е</span> — сочетание [й] с [э], то есть латинское <i>je</i>: <span class="ie">трэес</span> «три» ≈ [трэ́-йэс], <span class="ie">де̄ус</span> «небо, бог неба» начинается с [д-йэ̄].</li>
 </ul>
 <p>Таким образом, если вы видите <span class="ie">е</span> после согласной, это не просто мягкий согласный, как в русском, а согласный + [й] + [э]: <span class="ie">те</span> = <i>tje</i>. В русском похоже звучит <i>тье</i> в слове <i>платье</i>, хотя русское <i>т</i> здесь мягкое.</p>
 
 <h3>1.3. Дифтонги</h3>
 <p><b>Дифтонг</b> — сочетание двух звуков, произносимых в одном слоге, например <span class="ie">ой</span> или <span class="ie">эу</span>. В латинской записи встречаются <i>oi, eu</i> и другие сочетания; их кириллическую запись показывает таблица.</p>
+<p class="tcap">Таблица 2. Дифтонги</p>
 <table>
-<caption>Таблица 2. Дифтонги</caption>
 <thead><tr><th>MIE</th><th>Кириллица</th><th>Пример</th><th>Перевод</th><th>Родственные слова</th></tr></thead>
 <tbody>
 <tr><td>ei</td><td class="ie">эй</td><td><span class="ie">эйми</span></td><td>иду</td><td>лат. <i>eo</i>, ст.-сл. <i>ити</i></td></tr>
@@ -314,8 +317,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>1.4. Слоговые сонанты</h3>
 <p>Звуки <i>r, l, m, n</i> в MIE могут сами образовывать слог, как в чешском <i>vlk</i> «волк» или <i>prst</i> «палец». В латинской записи их помечают точкой снизу (ṛ, ḷ, ṃ, ṇ), в кириллической записи — условными сочетаниями с ъ или ь перед сонантом; в начале слова используется ѥ перед сонантом:</p>
+<p class="tcap">Таблица 3. Слоговые сонанты</p>
 <table class="letters">
-<caption>Таблица 3. Слоговые сонанты</caption>
 <thead><tr><th>MIE</th><th>Кириллица</th><th>Пример</th><th>Перевод</th><th>Старославянское</th></tr></thead>
 <tbody>
 <tr><td>ṛ</td><td class="ie">ър</td><td><span class="ie">зърно́м</span></td><td>зерно</td><td><i>зрьно</i></td></tr>
@@ -327,8 +330,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Произносите <span class="ie">ъ</span> и <span class="ie">ь</span> здесь как очень краткий неясный гласный (как <i>е</i> в английском <i>the</i> или как безударный гласный в русском <i>молоко́</i> [мълако́]): <span class="ie">вълк̆ос</span> — приблизительно [въ́л-к̆ос], <span class="ie">дэҫъм</span> — приблизительно [дэ́към]. Знак к̆ обозначает один согласный; о нём — в уроке 2. Буквы <span class="ie">ъ</span> и <span class="ie">ь</span> здесь обозначают часть условной записи слогового сонанта; начальная ѥ выполняет аналогичную роль.</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 1</p>
 <table class="vocab">
-<caption>Словарик урока 1</caption>
 <tbody>
 <tr><td><span class="ie">агрос</span> <span class="lat">(agros)</span></td><td>поле</td><td>◊ лат. <i>ager</i></td></tr>
 <tr><td><span class="ie">домос</span> <span class="lat">(domos)</span></td><td>дом</td><td>◊ ст.-сл. <i>домъ</i>, лат. <i>domus</i></td></tr>
@@ -360,7 +363,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>2.1. Согласные и придыхание</h3>
 <p>Большинство согласных читается примерно как в русском. Точка под буквами <span class="ie">б̣, д̣, г̣</span> обозначает <b>придыхание</b>: после согласного слышен лёгкий выдох. Если поначалу это трудно, произносите их как обычные <span class="ie">б, д, г</span>, но точку на письме сохраняйте.</p>
-<table class="letters"><caption>Таблица 4. Придыхательные согласные</caption><thead><tr><th>Латиница</th><th>Кириллица</th><th>Пример</th></tr></thead><tbody>
+<p class="tcap">Таблица 4. Придыхательные согласные</p>
+<table class="letters"><thead><tr><th>Латиница</th><th>Кириллица</th><th>Пример</th></tr></thead><tbody>
 <tr><td>bh</td><td class="ie">б̣</td><td><span class="ie">б̣эро̄</span> «несу»</td></tr>
 <tr><td>dh</td><td class="ie">д̣</td><td><span class="ie">д̣ӯмо́с</span> «дым»</td></tr>
 <tr><td>gh</td><td class="ie">г̣</td><td><span class="ie">г̣остис</span> «гость»</td></tr>
@@ -371,25 +375,26 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Но в части корней курс пишет вместо них <b>учебные буквы</b> <span class="ie">ҫ, з, з̣</span>. Это корни, где в праиндоевропейском, по принятой реконструкции, были особые «мягкие» согласные, которые в славянских языках дали <i>с</i> и <i>з</i>: <span class="ie">дэҫъм</span> «десять», <span class="ie">зърно́м</span> «зерно», <span class="ie">вэз̣о̄</span> «везу», <span class="ie">ҫлэвос</span> «слава». Так слово легче узнать. Буква выбирается один раз для корня и сохраняется во всех его формах — как <i>з</i> в русских <i>везти, везу, воз</i>.</p>
 <p>Читать <span class="ie">ҫ, з, з̣</span> можно как русские [с], [з] и придыхательное [з], а точнее — как [к], [г], [гʰ]: в латинице MIE это те же <i>k, g, gh</i>, и при обратной передаче учебные буквы дают их. Где корень не помечен, ничего не утверждается: например, <i>genos</i> «род» пишется <span class="ie">гэнос</span> (ср. лат. <i>genus</i>) <a class="app-ref" href="#app-writing-detail">[прил. Д]</a>.</p>
 
-<table class="letters"><caption>Таблица 5. Буквы к, г, г̣ и учебные ҫ, з, з̣</caption><thead><tr><th>Латиница</th><th>Кириллица</th><th>Пример</th><th>Учебная буква</th><th>Пример</th></tr></thead><tbody>
+<p class="tcap">Таблица 5. Буквы к, г, г̣ и учебные ҫ, з, з̣</p>
+<table class="letters"><thead><tr><th>Латиница</th><th>Кириллица</th><th>Пример</th><th>Учебная буква</th><th>Пример</th></tr></thead><tbody>
 <tr><td>k</td><td class="ie">к</td><td><span class="ie">капра̄</span> «коза»</td><td class="ie">ҫ</td><td><span class="ie">дэҫъм</span> «десять», <span class="ie">ҫъмтом</span> «сто»</td></tr>
 <tr><td>g</td><td class="ie">г</td><td><span class="ie">агрос</span> «поле»</td><td class="ie">з</td><td><span class="ie">зърно́м</span> «зерно», <span class="ie">зно̄ско̄</span> «узнаю»</td></tr>
 <tr><td>gh</td><td class="ie">г̣</td><td><span class="ie">г̣остис</span> «гость»</td><td class="ie">з̣</td><td><span class="ie">вэз̣о̄</span> «везу», <span class="ie">з̣эймър</span> «зима»</td></tr>
 </tbody></table>
 
 <h3>2.3. Согласные с бреве</h3>
-<p>Значок над буквой — <b>бреве</b>. Он отличает <span class="ie">к̆, г̆, г̣̆</span> от обычных <span class="ie">к, г, г̣</span>. Это согласные, произносимые с округлёнными губами. В латинской орфографии MIE им соответствуют <i>q, c, ch</i>; перед <i>e</i> и <i>i</i> в кириллице они пишутся <span class="ie">ч̆, ӂ, ӂ̣</span>. Каждая из этих букв обозначает один согласный, а не два.</p>
+<p>Значок ˘ над буквой (как в <i>й</i>) называется <b>бреве</b>, или кратка. Он отличает <span class="ie">к̆, г̆, г̣̆</span> от обычных <span class="ie">к, г, г̣</span>. Это согласные, произносимые с округлёнными губами. В латинской орфографии MIE им соответствуют <i>q, c, ch</i>; перед <i>e</i> и <i>i</i> в кириллице они пишутся <span class="ie">ч̆, ӂ, ӂ̣</span>. Каждая из этих букв обозначает один согласный, а не два.</p>
 <p>Примеры и сопоставления:</p>
 <ul>
 <li><span class="ie">ч̆ис</span> <span class="lat">(qis)</span> «кто»; <span class="ie">пэнч̆э</span> <span class="lat">(penqe)</span> «пять»: лат. <i>quīnque</i>, итал. <i>cinque</i> [чи́нкве], франц. <i>cinq</i> [сэнк]; ср. славянское <i>четыре</i>; лат. <i>coquīna</i> → итал. <i>cucina</i> [кучи́на] «кухня».</li>
 <li><span class="ie">ч̆эк̆лом</span> <span class="lat">(qeqlom)</span> «колесо»; <span class="ie">ӂэна̄</span> <span class="lat">(cénā)</span> «женщина» (ср. <i>жена</i>); <span class="ie">ӂӣво́с</span> <span class="lat">(cīwós)</span> «живой» (ср. <i>живой</i>). Для сравнения звучания: лат. <i>ungere</i> → итал. <i>ungere</i> [у́нджере] «мазать» — здесь слышится [дж], а не русское [ж].</li>
 </ul>
-<p>Для чтения достаточно произносить <span class="ie">к̆, г̆</span> как к, г, а <span class="ie">ч̆, ӂ</span> — как ч, дж; точнее — [kʷ], [gʷ] с округлёнными губами. Буквы <span class="ie">ч̆, ӂ</span> выбраны ради узнаваемости (ср. <i>четыре, жена, живой</i>), а не как рассказ об истории звуков: в славянских языках смягчались прежде всего простые <i>к, г</i>, а MIE на письме чередует только согласные с бреве.</p>
+<p>Для чтения достаточно произносить <span class="ie">к̆, г̆</span> как к, г, а <span class="ie">ч̆, ӂ</span> — как ч, дж; точнее — [kʷ], [gʷ] с округлёнными губами. Написание <span class="ie">ч̆, ӂ</span> перед <i>e, i</i> — результат того же смягчения, что произошло в славянских языках, применённого к слову MIE по правилу: ср. <i>четыре, жена, живой</i>. В славянских языках смягчались и простые <i>к, г</i> (<i>пеку — печёт</i>); кириллица MIE применяет это правило только к согласным с бреве.</p>
 <p>Не путайте один согласный с бреве с сочетанием двух согласных: <span class="ie">эквос</span> «конь», <span class="ie">кво̄н</span> «пёс» пишутся с обычными <span class="ie">кв</span>.</p>
 
 <h3>2.4. Остальные согласные</h3>
+<p class="tcap">Таблица 6. Прочие согласные</p>
 <table class="letters">
-<caption>Таблица 6. Прочие согласные</caption>
 <thead><tr><th>MIE</th><th>Кириллица</th><th>Пример</th><th>Перевод</th></tr></thead>
 <tbody>
 <tr><td>m, n</td><td class="ie">м, н</td><td><span class="ie">мори</span>, <span class="ie">нэвос</span></td><td>море, новый</td></tr>
@@ -397,13 +402,12 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <tr><td>s</td><td class="ie">с</td><td><span class="ie">свэсо̄р</span></td><td>сестра</td></tr>
 <tr><td>w</td><td class="ie">в</td><td><span class="ie">водър</span></td><td>вода</td></tr>
 <tr><td>j</td><td class="ie">й; в сочетаниях — я, е, ё, ю</td><td><span class="ie">ёс</span></td><td>который</td></tr>
-<tr><td>h</td><td class="ie">х</td><td>(только в специальных записях)</td><td></td></tr>
 </tbody>
 </table>
 <p>В примере <span class="ie">ёс</span> сочетание <i>jo</i> передаётся буквой <span class="ie">ё</span>. Подробно о сочетаниях с <i>j</i> — §3.1; после некоторых согласных действуют особые правила §3.2.</p>
 <p><span class="ie">в</span> (MIE <i>w</i>) произносится как губно-губной [w] — английское <i>w</i>, белорусское <i>ў</i>, украинское <i>в</i> в конце слога. Произношение как русское [в] тоже допустимо: так поступили и славянские языки, и поздняя латынь.</p>
 <p><span class="ie">с</span> обозначает глухой звук и между гласными: <span class="ie">гэ́нэсос</span> содержит <i>s</i>, а не <i>z</i>.</p>
-<p>Буква <span class="ie">х</span> в обычных словах курса почти не встречается.</p>
+<p>Буквы <span class="ie">х</span> в словах MIE нет.</p>
 
 <div class="rule">
 <span class="bt">Правило</span>
@@ -411,8 +415,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </div>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 2</p>
 <table class="vocab">
-<caption>Словарик урока 2</caption>
 <tbody>
 <tr><td><span class="ie">б̣эро̄</span> <span class="lat">(bhérō)</span></td><td>несу</td><td>◊ ст.-сл. <i>берѫ</i>, лат. <i>fero</i></td></tr>
 <tr><td><span class="ie">д̣ӯмо́с</span> <span class="lat">(dhūmós)</span></td><td>дым</td><td>◊ лат. <i>fumus</i></td></tr>
@@ -446,12 +450,12 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>3.1. Йотированные буквы</h3>
 <p>Буква <i>j</i> обозначает звук [й] и передаётся кириллицей <span class="ie">й</span>. Перед гласной она обычно сливается с ней в йотированную букву — как в русском <i>я = йа</i>. После <i>k, g, gh</i> и согласных с бреве действуют особые правила §3.2.</p>
+<p class="tcap">Таблица 7. Сжатие й с последующей гласной</p>
 <table class="letters">
-<caption>Таблица 7. Сжатие й с последующей гласной</caption>
 <thead><tr><th>MIE</th><th>Пишется</th><th>Долгая</th><th>Пишется</th><th>Пример</th></tr></thead>
 <tbody>
 <tr><td>ja</td><td class="ie">я</td><td>jā</td><td class="ie">я̄</td><td><span class="ie">прия̄́</span> «милая»</td></tr>
-<tr><td>je</td><td class="ie">е</td><td>jē</td><td class="ie">е̄</td><td><span class="ie">трэес</span> «три», <span class="ie">Де̄ус</span> «небо»</td></tr>
+<tr><td>je</td><td class="ie">е</td><td>jē</td><td class="ie">е̄</td><td><span class="ie">трэес</span> «три», <span class="ie">де̄ус</span> «небо»</td></tr>
 <tr><td>jo</td><td class="ie">ё</td><td>jō</td><td class="ie">ё̄</td><td><span class="ie">ёс</span> «который», <span class="ie">ста̄́ё̄</span> «стою»</td></tr>
 <tr><td>ju</td><td class="ie">ю</td><td>jū</td><td class="ie">ю̄</td><td><span class="ie">юго́м</span> «иго», <span class="ie">ю́вэс</span> «вы»</td></tr>
 <tr><td>ji</td><td class="ie">йи</td><td>jī</td><td class="ie">йӣ</td><td>(редко)</td></tr>
@@ -461,7 +465,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>3.2. Заднеязычные перед j</h3>
 <p>Перед <i>j</i> буквы <i>k, g, gh</i> и обозначения согласных с бреве получают особое написание; <i>j</i> отдельно не записывается, а следующая гласная пишется нейотированной. Бреве отличает согласные с округлёнными губами; точка обозначает придыхание.</p>
-<table class="letters"><caption>Таблица 8. Заднеязычные перед j</caption><thead><tr><th>Латиница MIE</th><th>Кириллица</th><th>Пример</th></tr></thead><tbody>
+<p class="tcap">Таблица 8. Заднеязычные перед j</p>
+<table class="letters"><thead><tr><th>Латиница MIE</th><th>Кириллица</th><th>Пример</th></tr></thead><tbody>
 <tr><td>kj</td><td class="ie">ч</td><td><span class="ie">пи́счос</span></td></tr>
 <tr><td>gj</td><td class="ie">ж</td><td><span class="ie">яжо̄</span></td></tr>
 <tr><td>ghj</td><td class="ie">ж̣</td><td><span class="ie">эж̣ос</span></td></tr>
@@ -481,7 +486,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p class="small">Примеры чтения без акута: <span class="ie">ёс</span> — ударный слог с <i>ё</i>; <span class="ie">нэ̄</span> — ударный единственный слог; <span class="ie">агрос</span> — ударение на первом, предпоследнем слоге; <span class="ie">ара̄тром</span> — на втором, предпоследнем слоге. В <span class="ie">г̣о́стэём</span> «гостей» (род. мн. от <span class="ie">г̣остис</span> «гость») акут на первом слоге имеет преимущество над <i>ё</i>.</p>
 
 <h3>3.4. Как пользоваться правилами</h3>
-<table class="wide"><caption>Таблица 9. Знаки, которые нужно запомнить</caption><thead><tr><th>Знак</th><th>Как читать</th></tr></thead><tbody>
+<p class="tcap">Таблица 9. Знаки, которые нужно запомнить</p>
+<table class="wide"><thead><tr><th>Знак</th><th>Как читать</th></tr></thead><tbody>
 <tr><td>Черта над гласной</td><td>Долгая гласная: <span class="ie">а̄, э̄, ӣ, о̄, ӯ</span>.</td></tr>
 <tr><td>Точка под согласной</td><td>Придыхание: <span class="ie">б̣, д̣, г̣</span>.</td></tr>
 <tr><td>Буквы <span class="ie">ҫ, з, з̣</span></td><td>Учебные буквы для <i>k, g, gh</i> в отдельных корнях (§2.2): <span class="ie">ҫлэ́вос</span> «слава».</td></tr>
@@ -509,7 +515,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <span class="bt">Упражнения</span>
 <ol>
 <li>Запишите кириллицей, применяя правила сжатия: <i>jugóm, trejes, stā́jō, aljos, jos, jā, tritjos</i>, <i>Djḗus, prijós</i>.</li>
-<li>Прочитайте и найдите йотированные буквы в словах <span class="ie">алёс, тритёс, Де̄ус, юго́м</span>. Как они читаются?</li>
+<li>Прочитайте и найдите йотированные буквы в словах <span class="ie">алёс, тритёс, де̄ус, юго́м</span>. Как они читаются?</li>
 <li>В формах <span class="ie">пәтэ̄р, ма̄тэ̄р, б̣ра̄тэ̄р, свэсо̄р, д̣угтэ̄р</span> прочитайте ударный слог соответственно 2-й, 2-й, 1-й, 1-й, 2-й. Поставьте акут только там, где это ударение отличается от чтения по умолчанию (§3.3).</li>
 <li>Переведите: <span class="ie">Б̣ра̄тэ̄р пәтэ̄́р<b>ч̆э</b>. Ӂэ́на̄ виро́с<b>ч̆э</b>. Домос мә́гна̄.</span></li>
 </ol>
@@ -533,8 +539,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>4.2. Ступени аблаута</h3>
 <p>Самая характерная черта индоевропейского корня — <b>аблаут</b> (чередование гласных). Во многих корнях гласный <span class="ie">э</span> чередуется с <span class="ie">о</span>, с нулём и с долгими <span class="ie">э̄, о̄</span>. Это распространённая модель, а не описание всех корней:</p>
+<p class="tcap">Таблица 10. Ступени аблаута</p>
 <table class="wide">
-<caption>Таблица 10. Ступени аблаута</caption>
 <thead><tr><th>Ступень</th><th>«нести»</th><th>«вести»</th><th>«знать/видеть»</th><th>«быть»</th><th>Русские параллели</th></tr></thead>
 <tbody>
 <tr><th>э-ступень (полная)</th><td><span class="ie">б̣эр-</span></td><td><span class="ie">вэд̣-</span></td><td><span class="ie">вэйд-</span></td><td><span class="ie">эс-</span></td><td><i>бер-у, вед-у</i></td></tr>
@@ -595,8 +601,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h2 id="s8"><span class="ln">Урок 5</span>Кто ты? Глагол «быть» и личные местоимения</h2>
 
 <h3>5.1. Личные местоимения</h3>
+<p class="tcap">Таблица 11. Личные местоимения (им. п.)</p>
 <table>
-<caption>Таблица 11. Личные местоимения (им. п.)</caption>
 <thead><tr><th>Лицо</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>1-е</th><td><span class="ie">эго̄</span> <span class="lat">(egō)</span> я</td><td><span class="ie">вэес</span> <span class="lat">(wéjes)</span> мы</td></tr>
@@ -611,8 +617,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>5.2. Глагол «быть» в настоящем времени</h3>
 <p>Глагол «быть» относится к древнейшему, <b>атематическому</b> типу: окончания присоединяются прямо к корню <span class="ie">эс-</span>, без соединительного гласного. Во множественном числе корень стоит в нулевой ступени <span class="ie">с-</span>, а ударение уходит на окончание.</p>
+<p class="tcap">Таблица 12. <span class="ie">эсми</span> «я есть» — настоящее время</p>
 <table>
-<caption>Таблица 12. <span class="ie">эсми</span> «я есть» — настоящее время</caption>
 <thead><tr><th>Лицо</th><th>MIE</th><th>Старославянский</th><th>Латынь</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">эс<b>ми</b></span></td><td><i>есмь</i></td><td><i>sum</i></td></tr>
@@ -660,8 +666,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </div>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 5</p>
 <table class="vocab">
-<caption>Словарик урока 5</caption>
 <tbody>
 <tr><td><span class="ie">эсми</span> <span class="lat">(esmi)</span></td><td>есть, быть</td><td>◊ ст.-сл. <i>есмь</i>, лат. <i>sum</i></td></tr>
 <tr><td><span class="ie">эго̄</span> <span class="lat">(egō)</span>, <span class="ie">тӯ</span> <span class="lat">(tū́)</span></td><td>я, ты</td><td>◊ лат. <i>ego, tu</i></td></tr>
@@ -696,8 +702,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>6.1. Тематический гласный</h3>
 <p>Большинство глаголов MIE — <b>тематические</b>. Между корнем и окончанием у них стоит «тематический гласный» <span class="ie">э</span> или <span class="ie">о</span>: <span class="ie">о</span> — перед окончаниями, начинающимися с <i>m</i> или <i>n</i>, и в 1-м лице ед. числа; <span class="ie">э</span> — в остальных формах. Тот же механизм сохранился в старославянском (<i>нес-е-ши, нес-о-мъ</i>) и в латыни (<i>leg-i-s, leg-u-nt</i> из <i>*leg-e-s, *leg-o-nti</i>).</p>
+<p class="tcap">Таблица 13. <span class="ie">б̣эро̄</span> «несу» — настоящее время</p>
 <table>
-<caption>Таблица 13. <span class="ie">б̣эро̄</span> «несу» — настоящее время</caption>
 <thead><tr><th>Лицо</th><th>MIE</th><th>Русский</th><th>Латынь</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄</b></span></td><td>несу</td><td><i>fero</i></td></tr>
@@ -720,8 +726,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <li><b>суффикс <span class="ie">-й-</span></b>: <span class="ie">ка́пё̄</span> «беру, хватаю» (лат. <i>capio</i>), <span class="ie">спэчо̄</span> «смотрю» (лат. <i>specio</i>), <span class="ie">ӂэмё̄</span> «прихожу» (лат. <i>venio</i>);</li>
 <li><b>суффикс <span class="ie">-э̄-й-</span></b> — глаголы состояния: <span class="ie">видэ̄ё̄</span> «вижу» (лат. <i>video</i>, ст.-сл. <i>видѣти</i>), <span class="ie">сэдэ̄ё̄</span> «сижу» (<i>sedeo</i>, <i>сѣдѣти</i>), <span class="ie">лэг̣э̄́ё̄</span> «лежу» (<i>лежати</i>), <span class="ie">луб̣э̄ё̄</span> «люблю».</li>
 </ul>
+<p class="tcap">Таблица 14. Глаголы с суффиксами</p>
 <table>
-<caption>Таблица 14. Глаголы с суффиксами</caption>
 <thead><tr><th>Лицо</th><th><span class="ie">ка́пё̄</span> «беру»</th><th><span class="ie">видэ̄ё̄</span> «вижу»</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">ка́п<b>ё̄</b></span></td><td><span class="ie">видэ̄<b>ё̄</b></span></td></tr>
@@ -753,8 +759,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Для «и» в курсе используются два средства: энклитику <span class="ie">ч̆э</span>, которая присоединяется к <b>второму</b> из соединяемых слов (<span class="ie">а́рэти си́сэти<b>ч̆э</b></span> «пашет и сеет»), и самостоятельное <span class="ie">эти</span> (лат. <i>et</i>), которое ставится между ними. Для трёх слов можно сказать <span class="ie">пәтэ̄́р, ма̄тэ̄́р эти б̣ра̄тэ̄р</span> «отец, мать и брат» или повторить союз: <span class="ie">пәтэ̄́р эти ма̄тэ̄́р эти б̣ра̄тэ̄р</span>. Отдельное <span class="ie">авти</span> означает «или»: <span class="ie">пәтэ̄́р авти ма̄тэ̄́р</span>. В составных примерах <span class="ie">ч̆э</span> безударно; знак на исходном слове может стать необходимым после его присоединения (§3.3).</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 6</p>
 <table class="vocab">
-<caption>Словарик урока 6</caption>
 <tbody>
 <tr><td><span class="ie">б̣эро̄</span> <span class="lat">(bhérō)</span></td><td>несу</td><td>◊ ст.-сл. <i>берѫ</i>, лат. <i>fero</i></td></tr>
 <tr><td><span class="ie">вэд̣о̄</span> <span class="lat">(wedhō)</span></td><td>веду</td><td>◊ ст.-сл. <i>ведѫ</i></td></tr>
@@ -791,8 +797,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>7.1. Род, число и падеж</h3>
 <p>Существительные MIE имеют три <b>рода</b> (мужской, женский, средний), три <b>числа</b> (единственное, множественное и двойственное — для пар предметов) и восемь <b>падежей</b>. Шесть падежей совпадают с русскими по названию и в основном по значению; два добавочных — <b>отложительный</b> (аблатив: «откуда? от чего?») и <b>звательный</b> (обращение, ср. рус. <i>Боже! отче!</i>). Местный падеж соответствует русскому предложному, но употребляется и без предлога.</p>
+<p class="tcap">Таблица 15. Падежи MIE</p>
 <table class="wide">
-<caption>Таблица 15. Падежи MIE</caption>
 <thead><tr><th>Падеж</th><th>Вопросы</th><th>Основное значение</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td>кто? что?</td><td>подлежащее, именная часть сказуемого</td></tr>
@@ -809,8 +815,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>7.2. Второе склонение: именительный и винительный падежи</h3>
 <p>Ко второму склонению относятся прежде всего слова на <span class="ie">-ос</span> (обычно мужского рода) и <span class="ie">-ом</span> (среднего рода). Но бывают исключения: <span class="ie">домос</span> «дом» — женского рода (урок 8). Сравните со старославянскими <i>влькъ, иго</i> и латинскими <i>lupus, iugum</i> (стар. <i>-os, -om</i>).</p>
+<p class="tcap">Таблица 16. Второе склонение: прямые падежи</p>
 <table>
-<caption>Таблица 16. Второе склонение: прямые падежи</caption>
 <thead><tr><th>Падеж</th><th>м. р. ед.</th><th>м. р. мн.</th><th>ср. р. ед.</th><th>ср. р. мн.</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">вълк̆<b>ос</b></span></td><td><span class="ie">вълк̆<b>о̄с</b></span></td><td><span class="ie">юг<b>о́м</b></span></td><td><span class="ie">юг<b>а́</b></span></td></tr>
@@ -841,8 +847,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>С глаголами движения винительный падеж без предлога может означать цель: <span class="ie">Домом ӂэмё̄.</span> «Я прихожу домой (в дом)». Ср. латинское <i>Romam eo</i> «иду в Рим» и русское <i>иду домой</i>. Чаще, впрочем, употребляется предлог <span class="ie">эн</span> «в» с винительным: <span class="ie">эн домом</span> «в дом».</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 7</p>
 <table class="vocab">
-<caption>Словарик урока 7</caption>
 <tbody>
 <tr><td><span class="ie">вълк̆ос</span> <span class="lat">(wḷ́qos)</span></td><td>волк</td><td>◊ ст.-сл. <i>влькъ</i></td></tr>
 <tr><td><span class="ie">дэйвос</span> <span class="lat">(deiwos)</span></td><td>бог</td><td>◊ лат. <i>deus, divus</i>, рус. <i>диво</i></td></tr>
@@ -877,8 +883,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>8.1. Мужской род</h3>
 <p>Ниже приведено полное склонение мужского рода во втором склонении (двойственное число рассматривается в уроке 18):</p>
+<p class="tcap"><span class="ie">вълк̆ос</span> «волк» — мужской род, основа <span class="ie">въ́лк̆о-</span></p>
 <table class="par">
-<caption><span class="ie">вълк̆ос</span> «волк» — мужской род, основа <span class="ie">въ́лк̆о-</span></caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">вълк̆<b>ос</b></span></td><td><span class="ie">вълк̆<b>о̄с</b></span></td></tr>
@@ -892,8 +898,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap"><span class="ie">виро́с</span> «мужчина» — ударение на окончании</p>
 <table class="par">
-<caption><span class="ie">виро́с</span> «мужчина» — ударение на окончании</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">вир<b>о́с</b></span></td><td><span class="ie">вир<b>о̄́с</b></span></td></tr>
@@ -910,8 +916,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 
 <h3>8.2. Средний род</h3>
+<p class="tcap"><span class="ie">юго́м</span> «иго» — средний род</p>
 <table class="par">
-<caption><span class="ie">юго́м</span> «иго» — средний род</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">юг<b>о́м</b></span></td><td><span class="ie">юг<b>а́</b></span></td></tr>
@@ -949,8 +955,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 
 <div class="vocab">
+<p class="tcap">Словарик урока 8</p>
 <table class="vocab">
-<caption>Словарик урока 8</caption>
 <tbody>
 <tr><td><span class="ie">домос</span> <span class="lat">(domos)</span></td><td>дом</td><td>ж. р. ◊ ст.-сл. <i>домъ</i>, лат. <i>domus</i></td></tr>
 <tr><td><span class="ie">орб̣ос</span> <span class="lat">(órbhos)</span></td><td>сирота, работник</td><td>◊ ст.-сл. <i>рабъ</i>, лат. <i>orbus</i></td></tr>
@@ -988,8 +994,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>9.1. Склонение</h3>
 <p>Первое склонение объединяет существительные на <span class="ie">-а̄</span> — почти все они женского рода. Это прямые родственники русских слов на <i>-а</i> (<i>жена, вода, зима</i>) и латинских на <i>-a</i> (<i>terra, silva</i>).</p>
+<p class="tcap"><span class="ie">ак̆а̄</span> «вода, река» — женский род, основа <span class="ie">а́к̆а̄-</span></p>
 <table class="par">
-<caption><span class="ie">ак̆а̄</span> «вода, река» — женский род, основа <span class="ie">а́к̆а̄-</span></caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">ак̆<b>а̄</b></span></td><td><span class="ie">ак̆<b>а̄с</b></span></td></tr>
@@ -1029,8 +1035,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Местный падеж без предлога выражает время: <span class="ie">з̣э́ймэни</span> «зимой» (от <span class="ie">з̣эймър</span> «зима», ср. р.; урок 14), <span class="ie">вэспрой</span> «вечером» — ср. лат. <i>vesperī</i> «вечером», рус. <i>зимой</i> (с творительным). Слово <span class="ie">вэспрос</span> «вечер» — второго склонения, поэтому его местный падеж оканчивается на <span class="ie">-ой</span>. Глагол <span class="ie">вэ́стрё̄</span> «одеваю» (от <span class="ie">вэстром</span> «одежда», лат. <i>vestis</i>).</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 9</p>
 <table class="vocab">
-<caption>Словарик урока 9</caption>
 <tbody>
 <tr><td><span class="ie">ак̆а̄</span> <span class="lat">(áqā)</span></td><td>вода, река</td><td>◊ лат. <i>aqua</i></td></tr>
 <tr><td><span class="ie">тэрса̄</span> <span class="lat">(tersā)</span></td><td>земля, суша</td><td>◊ лат. <i>terra</i></td></tr>
@@ -1066,8 +1072,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>10.1. Прилагательные на -ос, -а̄, -ом</h3>
 <p>Самые частые прилагательные MIE склоняются в мужском и среднем роде по второму склонению, в женском — по первому. Это знакомая по латыни схема <i>novus, nova, novum</i> и по старославянскому <i>новъ, нова, ново</i>.</p>
+<p class="tcap">Таблица 17. <span class="ie">нэвос</span> «новый» — единственное число</p>
 <table>
-<caption>Таблица 17. <span class="ie">нэвос</span> «новый» — единственное число</caption>
 <thead><tr><th>Падеж</th><th>Мужской</th><th>Женский</th><th>Средний</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">нэв<b>ос</b></span></td><td><span class="ie">нэв<b>а̄</b></span></td><td><span class="ie">нэв<b>ом</b></span></td></tr>
@@ -1080,8 +1086,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <tr><th>Звательный</th><td><span class="ie">нэв<b>э</b></span></td><td><span class="ie">нэв<b>а</b></span></td><td><span class="ie">нэв<b>ом</b></span></td></tr>
 </tbody>
 </table>
+<p class="tcap">Таблица 18. <span class="ie">нэвос</span> «новый» — множественное число</p>
 <table>
-<caption>Таблица 18. <span class="ie">нэвос</span> «новый» — множественное число</caption>
 <thead><tr><th>Падеж</th><th>Мужской</th><th>Женский</th><th>Средний</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">нэв<b>о̄с</b></span></td><td><span class="ie">нэв<b>а̄с</b></span></td><td><span class="ie">нэв<b>а</b></span></td></tr>
@@ -1142,8 +1148,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>11.1. Падежи без предлогов</h3>
 <p>Многие отношения, которые в русском выражаются предлогами, в MIE передаются чистым падежом:</p>
+<p class="tcap">Таблица 19. Основные значения падежей</p>
 <table class="wide">
-<caption>Таблица 19. Основные значения падежей</caption>
 <thead><tr><th>Падеж</th><th>Значение</th><th>Пример</th><th>Перевод</th></tr></thead>
 <tbody>
 <tr><th>Дательный</th><td>адресат</td><td><span class="ie">Войном г̣о́стэей б̣эро̄.</span></td><td>Несу вино гостю.</td></tr>
@@ -1168,8 +1174,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>11.2. Предлоги</h3>
 <p>Предлоги в MIE исторически были наречиями, уточнявшими значение падежа. Поэтому один и тот же предлог часто сочетается с разными падежами, меняя смысл — как русское <i>в</i>: <i>в доме</i> (где?) и <i>в дом</i> (куда?).</p>
+<p class="tcap">Таблица 20. Основные предлоги</p>
 <table class="wide">
-<caption>Таблица 20. Основные предлоги</caption>
 <thead><tr><th>Предлог</th><th>Падеж</th><th>Значение</th><th>Пример</th><th>Родственные</th></tr></thead>
 <tbody>
 <tr><td><span class="ie">эн</span></td><td>мест.</td><td>в, на (где?)</td><td><span class="ie">эн домой</span> — в доме</td><td>лат. <i>in</i></td></tr>
@@ -1218,8 +1224,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>12.1. Основы на -и-</h3>
 <p>Третье склонение объединяет существительные с основой на <i>-i-</i>, <i>-u-</i> и на дифтонг. В именительном падеже они оканчиваются на <span class="ie">-ис</span> и <span class="ie">-ус</span> (м. и ж. р.) или на <span class="ie">-и</span> и <span class="ie">-у</span> (ср. р.). Основы на -<i>и</i>- хорошо сохранились в старославянском (<i>гость, путь, кость, ночь</i> — бывшие <i>-ь</i>-основы) и в латыни (<i>hostis, ovis, ignis</i>).</p>
+<p class="tcap"><span class="ie">г̣остис</span> «гость» — мужской род</p>
 <table class="par">
-<caption><span class="ie">г̣остис</span> «гость» — мужской род</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">г̣ост<b>ис</b></span></td><td><span class="ie">г̣о́ст<b>эес</b></span></td></tr>
@@ -1246,8 +1252,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>У слов <span class="ie">мори</span> «море» и <span class="ie">ости</span> «кость» формы именительного и винительного единственного числа совпадают; во множественном числе используется <span class="ie">-я</span>: <span class="ie">моря</span> «моря». Остальные формы строятся по образцу <span class="ie">г̣остис</span>: <span class="ie">морэйс</span> «моря», <span class="ie">морэ̄й</span> «в море». Слово <span class="ie">нок̆тис</span> «ночь» на <span class="ie">-ис</span> — женского рода и склоняется как <span class="ie">г̣остис</span>, а не по этой модели.</p>
 
 <h3>12.3. Основы на -у-</h3>
+<p class="tcap"><span class="ie">сӯну́с</span> «сын» — мужской род, ударение на окончании</p>
 <table class="par">
-<caption><span class="ie">сӯну́с</span> «сын» — мужской род, ударение на окончании</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">сӯн<b>у́с</b></span></td><td><span class="ie">сӯн<b>эвэс</b></span></td></tr>
@@ -1267,11 +1273,11 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>12.4. Основы на дифтонг</h3>
 <p>Несколько древних слов имеют основу на дифтонг. Их склонение отличается от разобранных выше моделей; его стоит запомнить отдельно:</p>
+<p class="tcap">Таблица 21. Основы на дифтонг</p>
 <table>
-<caption>Таблица 21. Основы на дифтонг</caption>
 <thead><tr><th>Падеж</th><th>«бык, корова»</th><th>«небо, бог неба»</th><th>«корабль»</th></tr></thead>
 <tbody>
-<tr><th>Им. ед.</th><td><span class="ie">г̆о̄ус</span></td><td><span class="ie">Де̄ус</span></td><td><span class="ie">на̄ус</span></td></tr>
+<tr><th>Им. ед.</th><td><span class="ie">г̆о̄ус</span></td><td><span class="ie">де̄ус</span></td><td><span class="ie">на̄ус</span></td></tr>
 <tr><th>Вин. ед.</th><td><span class="ie">г̆о̄м</span></td><td><span class="ie">Де̄м</span></td><td><span class="ie">на̄ум</span></td></tr>
 <tr><th>Род. ед.</th><td><span class="ie">г̆оус</span></td><td><span class="ie">Диво́с</span></td><td><span class="ie">на̄во́с</span></td></tr>
 <tr><th>Дат. ед.</th><td><span class="ie">г̆овэ́й</span></td><td><span class="ie">Дивэ́й</span></td><td><span class="ie">на̄вэ́й</span></td></tr>
@@ -1280,11 +1286,11 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <tr><th>Вин. мн.</th><td><span class="ie">г̆о̄нс</span></td><td>—</td><td><span class="ie">на̄унс</span></td></tr>
 </tbody>
 </table>
-<p>Слово <span class="ie">Де̄ус</span> — имя верховного бога неба у индоевропейцев: греч. <i>Zeus</i> (род. <i>Di(w)os</i>), лат. <i>Iuppiter</i> (из *<i>dyēu pater</i> «небо-отец»), вед. <i>Dyaus pitar</i>. От той же основы — лат. <i>diēs</i> «день» и <i>deus</i>. В MIE <span class="ie">Де̄ус пәтэ́р!</span> — «Небо-отец!»; ср. древние имена бога неба.</p>
+<p>Слово <span class="ie">де̄ус</span> «небо» обозначало у индоевропейцев и обожествлённое небо, бога неба. От него — имена богов: греч. <i>Zeus</i> (род. <i>Di(w)os</i>), лат. <i>Iuppiter</i> (из *<i>dyēu pater</i> «небо-отец»), вед. <i>Dyaus pitar</i>. От той же основы — лат. <i>diēs</i> «день» и <i>deus</i>. В MIE <span class="ie">де̄ус пәтэ́р!</span> — «Небо-отец!».</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 12</p>
 <table class="vocab">
-<caption>Словарик урока 12</caption>
 <tbody>
 <tr><td><span class="ie">нок̆тис</span> <span class="lat">(noqtis)</span></td><td>ночь</td><td>ж. р. ◊ ст.-сл. <i>ношть</i>, лат. <i>nox</i></td></tr>
 <tr><td><span class="ie">огнис</span> <span class="lat">(ógnis)</span>°</td><td>огонь</td><td>учебное слово, словарная форма <span class="ie">эг̆нис</span> ◊ ст.-сл. <i>огнь</i>, лат. <i>ignis</i></td></tr>
@@ -1319,8 +1325,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>13.1. Общие черты основ на согласный</h3>
 <p>Четвёртое склонение объединяет разнообразные древние типы. Основа оканчивается на согласный, окончания присоединяются прямо к нему. Общие окончания таковы:</p>
+<p class="tcap">Таблица 22. Окончания четвёртого склонения</p>
 <table>
-<caption>Таблица 22. Окончания четвёртого склонения</caption>
 <thead><tr><th>Падеж</th><th>Ед. ч.</th><th>Мн. ч.</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">-с</span> или долгий гласный основы</td><td><span class="ie">-эс</span></td></tr>
@@ -1337,8 +1343,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>13.2. Основы на -р: имена родства</h3>
 <p>К основам на -<i>r</i>- относятся почти все древние названия родства. Их склонение — образец индоевропейского аблаута. В единственном числе здесь долгий гласный суффикса в именительном (<span class="ie">-тэ̄́р</span>), полный — в винительном, местном и звательном (<span class="ie">-тэ́р-</span>), нулевой — в родительном, дательном, творительном и отложительном (<span class="ie">-тр-</span>, <span class="ie">-тър-</span>). Во множественном числе ступени также различаются: смотрите таблицу.</p>
+<p class="tcap">Таблица 23. <span class="ie">пәтэ̄́р</span> «отец» и <span class="ie">ма̄тэ̄́р</span> «мать»</p>
 <table>
-<caption>Таблица 23. <span class="ie">пәтэ̄́р</span> «отец» и <span class="ie">ма̄тэ̄́р</span> «мать»</caption>
 <thead><tr><th>Падеж</th><th>«отец», ед.</th><th>«отец», мн.</th><th>«мать», ед.</th><th>«мать», мн.</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">пәтэ̄́р</span></td><td><span class="ie">пәтэр<b>эс</b></span></td><td><span class="ie">ма̄тэ̄́р</span></td><td><span class="ie">ма̄тэр<b>эс</b></span></td></tr>
@@ -1359,8 +1365,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>13.4. Основы на -н</h3>
 <p>Здесь рассмотрим два типа основ на -<i>n</i>-. <b>Средний род</b> на <span class="ie">-мьн</span> обозначает результат действия или предмет:</p>
+<p class="tcap">Таблица 24. <span class="ie">но̄мьн</span> «имя» (ср. р.) и <span class="ie">акмо̄н</span> «камень» (м. р.)</p>
 <table>
-<caption>Таблица 24. <span class="ie">но̄мьн</span> «имя» (ср. р.) и <span class="ie">акмо̄н</span> «камень» (м. р.)</caption>
 <thead><tr><th>Падеж</th><th>«имя», ед.</th><th>«имя», мн.</th><th>«камень», ед.</th><th>«камень», мн.</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">но̄мьн</span></td><td><span class="ie">но̄́мьн<b>а</b></span></td><td><span class="ie">акмо̄н</span></td><td><span class="ie">а́кмон<b>эс</b></span></td></tr>
@@ -1384,8 +1390,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </div>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 13</p>
 <table class="vocab">
-<caption>Словарик урока 13</caption>
 <tbody>
 <tr><td><span class="ie">пәтэ̄́р</span> <span class="lat">(pətḗr)</span></td><td>отец</td><td>◊ лат. <i>pater</i></td></tr>
 <tr><td><span class="ie">ма̄тэ̄́р</span> <span class="lat">(mātḗr)</span></td><td>мать</td><td>◊ ст.-сл. <i>мати</i>, лат. <i>mater</i></td></tr>
@@ -1421,8 +1427,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>14.1. Основы на -с среднего рода</h3>
 <p>Существительные среднего рода на <span class="ie">-ос</span> (основа на <i>-es-</i>) — одна из самых красивых встреч MIE со старославянским. В именительном, винительном и звательном единственного числа у них <span class="ie">-ос</span>; во множественном числе и в косвенных падежах проявляется <span class="ie">-эс-</span>:</p>
+<p class="tcap">Таблица 25. <span class="ie">ҫлэвос</span> «слава» (ср. р.)</p>
 <table>
-<caption>Таблица 25. <span class="ie">ҫлэвос</span> «слава» (ср. р.)</caption>
 <thead><tr><th>Падеж</th><th>Ед. ч.</th><th>Мн. ч.</th><th>Старославянский (<i>слово</i>)</th></tr></thead>
 <tbody>
 <tr><th>Им., вин., зв.</th><td><span class="ie">ҫлэв<b>ос</b></span></td><td><span class="ie">ҫлэ́вэс<b>а</b></span></td><td><i>слово — словеса</i></td></tr>
@@ -1438,8 +1444,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>14.2. Корневые имена</h3>
 <p>Корневые имена не имеют суффикса: окончание присоединяется прямо к корню. Их немного, но это очень употребительные слова. Часто в них чередуется гласный корня.</p>
+<p class="tcap">Таблица 26. Корневые имена</p>
 <table>
-<caption>Таблица 26. Корневые имена</caption>
 <thead><tr><th>Падеж</th><th>«нога»</th><th>«царь»</th><th>«голос»</th><th>«соль»</th></tr></thead>
 <tbody>
 <tr><th>Им. ед.</th><td><span class="ie">подс</span></td><td><span class="ie">рэ̄гс</span></td><td><span class="ie">вок̆с</span></td><td><span class="ie">са̄л</span></td></tr>
@@ -1471,8 +1477,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </div>
 
 <h3>14.4. Сводка: как определить склонение</h3>
+<p class="tcap">Таблица 27. Определение склонения по именительному и родительному</p>
 <table class="wide">
-<caption>Таблица 27. Определение склонения по именительному и родительному</caption>
 <thead><tr><th>Им. п.</th><th>Род. п.</th><th>Склонение</th><th>Примеры</th></tr></thead>
 <tbody>
 <tr><td><span class="ie">-а̄</span></td><td><span class="ie">-а̄с</span></td><td>1-е (ж. р.)</td><td><span class="ie">ак̆а̄, ӂэна̄</span></td></tr>
@@ -1503,8 +1509,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>15.1. Склонение личных местоимений</h3>
 <p>Личные местоимения склоняются особо — с чередованием основ (как рус. <i>я — меня</i>, лат. <i>ego — me</i>). Кроме того, у них есть <b>ударные</b> и <b>безударные (энклитические)</b> формы, как в старославянском (<i>мене — мѧ, мънѣ — ми</i>) и в современных южнославянских языках.</p>
+<p class="tcap">Таблица 28. Местоимения 1-го и 2-го лица единственного числа</p>
 <table class="wide">
-<caption>Таблица 28. Местоимения 1-го и 2-го лица единственного числа</caption>
 <thead><tr><th>Падеж</th><th>«я»: ударная</th><th>энклитика</th><th>«ты»: ударная</th><th>энклитика</th><th>Ст.-сл.</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">эго̄</span></td><td>—</td><td><span class="ie">тӯ</span></td><td>—</td><td><i>азъ, ты</i></td></tr>
@@ -1516,8 +1522,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <tr><th>Отложительный</th><td><span class="ie">мэд</span></td><td>—</td><td><span class="ie">тэд</span></td><td>—</td><td>(лат. <i>mē(d), tē(d)</i>)</td></tr>
 </tbody>
 </table>
+<p class="tcap">Таблица 29. Местоимения 1-го и 2-го лица множественного числа</p>
 <table class="wide">
-<caption>Таблица 29. Местоимения 1-го и 2-го лица множественного числа</caption>
 <thead><tr><th>Падеж</th><th>«мы»: ударная</th><th>энклитика</th><th>«вы»: ударная</th><th>энклитика</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">вэес</span></td><td>—</td><td><span class="ie">ювэс</span></td><td>—</td></tr>
@@ -1581,8 +1587,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>16.1. Указательное <span class="ie">со, са̄, тод</span></h3>
 <p>Это главное указательное местоимение MIE; оно же служит местоимением 3-го лица «он, она, оно». Его склонение во многих формах — <b>местоименное</b>, отличное от именного: в нём появляется элемент <span class="ie">-см-</span> (мужской и средний род) и <span class="ie">-сй-</span> (женский род).</p>
+<p class="tcap">Таблица 30. <span class="ie">со, са̄, тод</span> «тот, та, то»</p>
 <table class="wide">
-<caption>Таблица 30. <span class="ie">со, са̄, тод</span> «тот, та, то»</caption>
 <thead><tr><th>Падеж</th><th>м. р.</th><th>ср. р.</th><th>ж. р.</th><th>мн. м.</th><th>мн. ср.</th><th>мн. ж.</th></tr></thead>
 <tbody>
 <tr><th>Им.</th><td><span class="ie">со</span></td><td><span class="ie">тод</span></td><td><span class="ie">са̄</span></td><td><span class="ie">той</span></td><td><span class="ie">та̄</span></td><td><span class="ie">та̄й</span></td></tr>
@@ -1658,8 +1664,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h2 id="s21"><span class="ln">Урок 17</span>Числительные</h2>
 
 <h3>17.1. Количественные числительные 1–10</h3>
+<p class="tcap">Таблица 31. Числительные</p>
 <table class="wide">
-<caption>Таблица 31. Числительные</caption>
 <thead><tr><th></th><th>Количественное</th><th>Порядковое</th><th>Ст.-сл.</th><th>Латынь</th></tr></thead>
 <tbody>
 <tr><th>1</th><td><span class="ie">ойнос, ойна̄, ойном</span></td><td><span class="ie">пра̄мос</span></td><td><i>инъ</i> «один, некий»</td><td><i>unus, primus</i></td></tr>
@@ -1710,8 +1716,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Числительные-наречия: <span class="ie">двис</span> «дважды» (лат. <i>bis</i>, греч. <i>dis</i>), <span class="ie">трис</span> «трижды» (лат. <i>ter</i>, греч. <i>tris</i>).</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 17</p>
 <table class="vocab">
-<caption>Словарик урока 17</caption>
 <tbody>
 <tr><td><span class="ie">к̆оти</span> <span class="lat">(qóti)</span></td><td>сколько</td><td>◊ лат. <i>quot</i></td></tr>
 <tr><td><span class="ie">атнос</span> <span class="lat">(átnos)</span></td><td>год</td><td>◊ лат. <i>annus</i></td></tr>
@@ -1780,8 +1786,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>18.4. Двойственное число</h3>
 <p>Двойственное число обозначает пару предметов: два глаза, две руки, двое супругов. Оно было живо в старославянском (<i>очи, ръцѣ, вѣ, ва</i>) и сохраняется в словенском и лужицких языках. В русском от него остались <i>глаза, рога, бока</i> (окончание <i>-а</i> — бывшая форма двойственного числа) и форма <i>два стола</i> (не «два столы»).</p>
+<p class="tcap">Таблица 32. Двойственное число: именительный, винительный, звательный</p>
 <table>
-<caption>Таблица 32. Двойственное число: именительный, винительный, звательный</caption>
 <thead><tr><th>Склонение</th><th>Окончание</th><th>Пример</th><th>Перевод</th></tr></thead>
 <tbody>
 <tr><td>1-е (основы на -а̄)</td><td><span class="ie">-а̄й</span></td><td><span class="ie">два̄й ӂэна̄й</span></td><td>две женщины</td></tr>
@@ -1819,8 +1825,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <li><b>основы времён</b>: основа настоящего (от неё — настоящее и имперфект), аориста, перфекта и будущего.</li>
 </ul>
 <p>Глагольные основы могут различаться по <b>виду</b> (аспекту) действия, а также участвовать в выражении времени. Для начала удобно сопоставить имперфект и аорист с русским <i>нёс — понёс</i>, но это лишь приблизительная параллель: аорист представляет действие в целом и не обязательно означает однократность или завершённость.</p>
+<p class="tcap">Таблица 33. Основы глагола</p>
 <table class="wide">
-<caption>Таблица 33. Основы глагола</caption>
 <thead><tr><th>Основа</th><th>Вид действия</th><th>Времена</th><th>Пример</th></tr></thead>
 <tbody>
 <tr><th>Настоящего</th><td>длящееся, повторяющееся</td><td>настоящее, имперфект</td><td><span class="ie">б̣эро̄</span> «несу», <span class="ie">э́б̣эром</span> «нёс»</td></tr>
@@ -1832,8 +1838,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>19.2. Атематическое спряжение</h3>
 <p>В уроке 5 мы познакомились с <span class="ie">эсми</span> «быть». Это представитель древнего <b>атематического</b> спряжения: окончания <span class="ie">-ми, -си, -ти, -мэс, -тэ, -нти</span> присоединяются прямо к корню, без тематического гласного. У ряда корневых атематических глаголов основа в единственном числе имеет полную ступень и корневое ударение, а во множественном — нулевую ступень и ударение на окончании. Однако чередование и ударение зависят от класса и конкретного глагола. В старославянском таких глаголов было пять: <i>быти (есмь), ѩсти (ѩмь), вѣдѣти (вѣмь), дати (дамь), имѣти (имамь)</i>. Окончание <i>-мь</i> — это MIE <span class="ie">-ми</span>; в русском оно сохранилось лишь в архаичном <i>есмь</i>.</p>
+<p class="tcap">Таблица 34. Атематические глаголы</p>
 <table class="wide">
-<caption>Таблица 34. Атематические глаголы</caption>
 <thead><tr><th>Лицо</th><th>«идти»</th><th>«есть, кушать»</th><th>«давать»</th><th>«класть, делать»</th><th>«стоять»</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">эй<b>ми</b></span></td><td><span class="ie">эд<b>ми</b></span></td><td><span class="ie">ди́до̄<b>ми</b></span></td><td><span class="ie">д̣э́д̣э̄<b>ми</b></span></td><td><span class="ie">си́ста̄<b>ми</b></span></td></tr>
@@ -1866,8 +1872,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Спрягаются такие глаголы как тематические (<span class="ie">зно̄ско̄, зно̄́скэси...</span>), а в других моделях — атематические, в зависимости от типа. Словарная форма 1-го лица помогает определить тип, но сама по себе не устанавливает все формы, чередования и ударения парадигмы.</p>
 
 <div class="vocab">
+<p class="tcap">Словарик урока 19</p>
 <table class="vocab">
-<caption>Словарик урока 19</caption>
 <tbody>
 <tr><td><span class="ie">эйми</span> <span class="lat">(eimi)</span></td><td>иду</td><td>◊ ст.-сл. <i>ити</i>, лат. <i>eo</i></td></tr>
 <tr><td><span class="ie">эдми</span> <span class="lat">(edmi)</span></td><td>ем</td><td>◊ ст.-сл. <i>ѩмь</i>, лат. <i>edo</i></td></tr>
@@ -1911,8 +1917,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>20.2. Окончания</h3>
 <p>Ниже — тематическая парадигма с первичными медиальными окончаниями северо-западного типа: в 1-м лице ед. числа она имеет <span class="ie">-о̄р</span>, в отличие от атематического <span class="ie">-мар</span>. Многие формы настоящего оканчиваются на <span class="ie">-р</span>, но не все: например, 1-е и 2-е лицо множественного числа. Во вторичном ряду имперфекта <span class="ie">-р</span> отсутствует; таблица показывает формы без аугмента.</p>
+<p class="tcap"><span class="ie">б̣эро̄</span> «несу» — медиальный залог</p>
 <table class="par verb">
-<caption><span class="ie">б̣эро̄</span> «несу» — медиальный залог</caption>
 <thead><tr><th>Лицо</th><th>Медиальное наст.</th><th>Медиальный имперф.</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄р</b></span></td><td><span class="ie">б̣эр<b>а</b></span></td></tr>
@@ -1955,8 +1961,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>21.2. Имперфект</h3>
 <p>Имперфект образуется от основы настоящего времени и обозначает длящееся или повторяющееся действие в прошлом — как русский несовершенный вид: <i>нёс, носил, бывало, нёс</i>.</p>
+<p class="tcap"><span class="ie">б̣эро̄</span> «несу»: настоящее, имперфект, будущее</p>
 <table class="par verb">
-<caption><span class="ie">б̣эро̄</span> «несу»: настоящее, имперфект, будущее</caption>
 <thead><tr><th>Лицо</th><th>Настоящее</th><th>Имперфект</th><th>Будущее</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄</b></span></td><td><span class="ie">э́б̣эр<b>ом</b></span></td><td><span class="ie">б̣э́р<b>сё̄</b></span></td></tr>
@@ -1973,8 +1979,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h3>21.3. Аорист</h3>
 <p>Аорист представляет действие как целое; при переводе часто подходит русский совершенный вид: <i>понёс, увидел, пришёл</i>. Он не обязательно обозначает однократность, и его употребление не во всём совпадает с русским видом. Окончания у аориста вторичные, аугмент так же необязателен. Ниже рассмотрены три типа аориста.</p>
 <p><b>1. Корневой аорист</b> — окончания прямо к корню:</p>
+<p class="tcap">Таблица 35. Корневой аорист: <span class="ie">д̣э̄-</span> «положить, сделать», <span class="ie">ста̄-</span> «встать», <span class="ie">б̣ӯ-</span> «стать, быть»</p>
 <table>
-<caption>Таблица 35. Корневой аорист: <span class="ie">д̣э̄-</span> «положить, сделать», <span class="ie">ста̄-</span> «встать», <span class="ie">б̣ӯ-</span> «стать, быть»</caption>
 <thead><tr><th>Лицо</th><th>«положил»</th><th>«встал»</th><th>«стал»</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">эд̣э̄<b>м</b></span></td><td><span class="ie">эста̄<b>м</b></span></td><td><span class="ie">эб̣ӯ<b>м</b></span></td></tr>
@@ -2001,8 +2007,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </table>
 
 <p><b>3. Сигматический (s-) аорист</b> — от удлинённой ступени корня с суффиксом <span class="ie">-с-</span>. С этим типом можно сопоставить формы латинского перфекта <i>dīxī, vēxī, rēxī</i> и старославянские аористы <i>вѣсъ</i> от «вести», <i>рѣхъ</i> от «рещи»; история отдельных форм сложнее простой замены окончаний.</p>
+<p class="tcap">Таблица 36. s-аорист: <span class="ie">вэз̣-</span> «везти»</p>
 <table>
-<caption>Таблица 36. s-аорист: <span class="ie">вэз̣-</span> «везти»</caption>
 <thead><tr><th>Лицо</th><th>MIE</th><th>Латынь</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">э́вэ̄з̣<b>съм</b></span></td><td><i>vexī</i></td></tr>
@@ -2048,8 +2054,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <li><b>о-ступенью</b> корня в единственном числе и нулевой ступенью во множественном;</li>
 <li>особыми <b>перфектными окончаниями</b>: <span class="ie">-а, -т̣а, -э, -мэ́, -тэ́, -э̄́р</span>.</li>
 </ul>
+<p class="tcap">Таблица 37. Перфект</p>
 <table>
-<caption>Таблица 37. Перфект</caption>
 <thead><tr><th>Лицо</th><th><span class="ie">войда</span> «знаю»</th><th><span class="ie">мэ́мона</span> «помню»</th><th><span class="ie">гэ́гона</span> «родился, существую»</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">войд<b>а</b></span></td><td><span class="ie">мэ́мон<b>а</b></span></td><td><span class="ie">гэ́гон<b>а</b></span></td></tr>
@@ -2069,8 +2075,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>22.2. Будущее время</h3>
 <p>В этом курсе для будущего используется суффикс <span class="ie">-сй-</span> + тематический гласный + первичные окончания: <span class="ie">б̣э́рсё̄</span> «понесу», <span class="ie">вэ́з̣сё̄</span> «повезу», <span class="ie">до̄́сё̄</span> «дам» (литов. <i>dúosiu</i>, греч. <i>dōsō</i>). Грамматика рассматривает также сигматические основы без <span class="ie">-й-</span> и указывает на позднее развитие будущего из желательных основ; поэтому не следует считать <span class="ie">-сй-</span> единственной реконструируемой моделью. Полную парадигму <span class="ie">б̣э́рсё̄</span> см. в таблице урока 21. Сравните литовское будущее время на <i>-siu</i> (<i>nešiu</i> «понесу») и греческое на <i>-sō</i> (<i>deixō</i> «покажу»).</p>
+<p class="tcap">Таблица 38. Будущее время от <span class="ie">эсми</span> «быть»</p>
 <table>
-<caption>Таблица 38. Будущее время от <span class="ie">эсми</span> «быть»</caption>
 <thead><tr><th>Лицо</th><th>Ед. ч.</th><th>Мн. ч.</th></tr></thead>
 <tbody>
 <tr><th>1-е</th><td><span class="ie">э́с<b>ё̄</b></span> «буду»</td><td><span class="ie">э́с<b>ёмос</b></span> «будем»</td></tr>
@@ -2107,8 +2113,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <li><b>повелительное</b> (императив) — приказ и просьба.</li>
 </ul>
 <p>Образование тематических глаголов:</p>
+<p class="tcap"><span class="ie">б̣эро̄</span> «несу» — косвенные наклонения</p>
 <table class="par verb">
-<caption><span class="ie">б̣эро̄</span> «несу» — косвенные наклонения</caption>
 <thead><tr><th>Лицо</th><th>Сослагательное</th><th>Желательное</th><th>Повелительное</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄</b></span></td><td><span class="ie">б̣эр<b>ойм</b></span></td><td>—</td></tr>
@@ -2128,8 +2134,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>23.2. Атематические глаголы</h3>
 <p>У атематических глаголов возможны разные типы желательного. Для «быть» ниже показан тип с <span class="ie">-е̄-</span> в ед. числе и <span class="ie">-ӣ-</span> во множественном.</p>
+<p class="tcap">Таблица 39. Желательное наклонение <span class="ie">эсми</span></p>
 <table>
-<caption>Таблица 39. Желательное наклонение <span class="ie">эсми</span></caption>
 <thead><tr><th>Лицо</th><th>Ед. ч.</th><th>Мн. ч.</th><th>Латынь (стар.)</th></tr></thead>
 <tbody>
 <tr><th>1-е</th><td><span class="ie">се̄м</span></td><td><span class="ie">сӣмэ́</span></td><td><i>siem — sīmus</i></td></tr>
@@ -2170,8 +2176,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h2 id="s29"><span class="ln">Урок 24</span>Причастия, инфинитив, отглагольные имена</h2>
 
 <h3>24.1. Причастия</h3>
+<p class="tcap">Таблица 40. Причастия</p>
 <table class="wide">
-<caption>Таблица 40. Причастия</caption>
 <thead><tr><th>Причастие</th><th>Суффикс</th><th>Пример</th><th>Значение</th><th>Параллели</th></tr></thead>
 <tbody>
 <tr><th>Действит. настоящего</th><td><span class="ie">-онт-, -нт-</span></td><td><span class="ie">б̣эронтс</span>, род. <span class="ie">б̣э́ронтос</span></td><td>несущий</td><td>лат. <i>ferens</i>, ст.-сл. <i>несы, несѫщи</i></td></tr>
@@ -2199,8 +2205,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Инфинитив употребляется с глаголами желания, движения и возможности: <span class="ie">Вэлми питум эстум</span> «Хочу поесть (есть еду)», <span class="ie">Эйми вълк̆онс ӂ̣энтум</span> «Иду убивать волков». Прямое дополнение в этих примерах стоит в винительном падеже; другие дополнения сохраняют управление своего глагола, например дательный адресата в <span class="ie">Вэлми тэб̣эй войном до̄тум</span>.</p>
 
 <h3>24.3. Отглагольные имена</h3>
+<p class="tcap">Таблица 41. Суффиксы отглагольных имён</p>
 <table class="wide">
-<caption>Таблица 41. Суффиксы отглагольных имён</caption>
 <thead><tr><th>Суффикс</th><th>Значение</th><th>Пример</th><th>Параллели</th></tr></thead>
 <tbody>
 <tr><td><span class="ie">-ти́с</span> (ж. р.)</td><td>действие, процесс</td><td><span class="ie">мърти́с</span> «смерть», <span class="ie">зно̄тис</span> «знание», <span class="ie">мьнти́с</span> «ум»</td><td>лат. <i>-tiō</i>, <i>mors</i>; ст.-сл. <i>-ть</i> (<i>съмрьть</i>)</td></tr>
@@ -2231,8 +2237,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 
 <h3>25.1. Приставки</h3>
 <p>Глагольные приставки MIE пишутся слитно с глаголом, как в русском языке. Ударение в примерах обозначено по общим правилам чтения (§3.3). Подробнее <a class="app-ref" href="#app-preverbs">[прил. Ж]</a>:</p>
+<p class="tcap">Таблица 42. Приставки</p>
 <table class="wide">
-<caption>Таблица 42. Приставки</caption>
 <thead><tr><th>Приставка</th><th>Значение</th><th>Пример</th><th>Перевод</th><th>Параллели</th></tr></thead>
 <tbody>
 <tr><td><span class="ie">про-</span></td><td>вперёд, наружу</td><td><span class="ie">про́б̣эро̄</span></td><td>выношу, предлагаю</td><td>лат. <i>profero</i>, рус. <i>про-</i></td></tr>
@@ -2249,8 +2255,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Обратите внимание на пару <span class="ie">а́дӂэмё̄</span> «прибываю» — лат. <i>advenio</i> и отглагольное имя <span class="ie">а́дӂэмтус</span> «прибытие» — лат. <i>adventus</i>. Через латынь множество таких слов вошло в русский язык: <i>конвент, интервенция, превенция</i>.</p>
 
 <h3>25.2. Именные суффиксы</h3>
+<p class="tcap">Таблица 43. Именные суффиксы MIE</p>
 <table class="wide">
-<caption>Таблица 43. Именные суффиксы MIE</caption>
 <thead><tr><th>Суффикс</th><th>Значение</th><th>Пример</th><th>Перевод</th></tr></thead>
 <tbody>
 <tr><td><span class="ie">-то̄́р</span> м.</td><td>деятель</td><td><span class="ie">скрэйпто̄́р</span></td><td>писатель</td></tr>
@@ -2305,8 +2311,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </div>
 
 <h3>26.2. Подчинение</h3>
+<p class="tcap">Таблица 44. Подчинительные союзы</p>
 <table class="wide">
-<caption>Таблица 44. Подчинительные союзы</caption>
 <thead><tr><th>Союз</th><th>Значение</th><th>Пример</th><th>Перевод</th></tr></thead>
 <tbody>
 <tr><td><span class="ie">ёд</span></td><td>что; так как</td><td><span class="ie">Войда, ёд ӂэмеси.</span></td><td>Знаю, что ты приходишь.</td></tr>
@@ -2439,8 +2445,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h2 id="s35"><span class="ln">Приложение А</span>Сводные таблицы</h2>
 
 <h3>А.1. Склонение существительных</h3>
+<p class="tcap">1-е склонение: <span class="ie">ӂэна̄</span> «женщина»</p>
 <table class="par">
-<caption>1-е склонение: <span class="ie">ӂэна̄</span> «женщина»</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">ӂэн<b>а̄</b></span></td><td><span class="ie">ӂэн<b>а̄с</b></span></td></tr>
@@ -2454,8 +2460,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap">2-е склонение, м. р.: <span class="ie">вълк̆ос</span> «волк»</p>
 <table class="par">
-<caption>2-е склонение, м. р.: <span class="ie">вълк̆ос</span> «волк»</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">вълк̆<b>ос</b></span></td><td><span class="ie">вълк̆<b>о̄с</b></span></td></tr>
@@ -2469,8 +2475,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap">2-е склонение, ср. р.: <span class="ie">юго́м</span> «иго»</p>
 <table class="par">
-<caption>2-е склонение, ср. р.: <span class="ie">юго́м</span> «иго»</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">юг<b>о́м</b></span></td><td><span class="ie">юг<b>а́</b></span></td></tr>
@@ -2484,8 +2490,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap">3-е склонение (i): <span class="ie">г̣остис</span> «гость»</p>
 <table class="par">
-<caption>3-е склонение (i): <span class="ie">г̣остис</span> «гость»</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">г̣ост<b>ис</b></span></td><td><span class="ie">г̣о́ст<b>эес</b></span></td></tr>
@@ -2499,8 +2505,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap">3-е склонение (u): <span class="ie">сӯну́с</span> «сын»</p>
 <table class="par">
-<caption>3-е склонение (u): <span class="ie">сӯну́с</span> «сын»</caption>
 <thead><tr><th>Падеж</th><th>Ед. число</th><th>Мн. число</th></tr></thead>
 <tbody>
 <tr><th>Именительный</th><td><span class="ie">сӯн<b>у́с</b></span></td><td><span class="ie">сӯн<b>эвэс</b></span></td></tr>
@@ -2515,8 +2521,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </table>
 
 
+<p class="tcap">4-е склонение: основные типы</p>
 <table class="wide">
-<caption>4-е склонение: основные типы</caption>
 <thead><tr><th>Падеж</th><th>«отец»</th><th>«имя»</th><th>«слава»</th><th>«нога»</th></tr></thead>
 <tbody>
 <tr><th>Им. ед.</th><td><span class="ie">пәтэ̄́р</span></td><td><span class="ie">но̄мьн</span></td><td><span class="ie">ҫлэвос</span></td><td><span class="ie">подс</span></td></tr>
@@ -2553,8 +2559,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p>Указательное <span class="ie">со, са̄, тод</span>, анафорическое <span class="ie">ис, я, ид</span>, вопросительное <span class="ie">ч̆ис, ч̆ид</span> и относительное <span class="ie">ёс, я̄, ёд</span> — см. таблицу 30 и урок 16.</p>
 
 <h3>А.3. Глагол</h3>
+<p class="tcap">Окончания</p>
 <table class="wide">
-<caption>Окончания</caption>
 <thead><tr><th>Лицо</th><th>Первичные атемат.</th><th>Первичные темат.</th><th>Вторичные</th><th>Медиальные темат. (наст.)</th><th>Перфект</th></tr></thead>
 <tbody>
 <tr><th>1 ед.</th><td><span class="ie">-ми</span></td><td><span class="ie">-о̄</span></td><td><span class="ie">-м, -ом</span></td><td><span class="ie">-ар</span></td><td><span class="ie">-а</span></td></tr>
@@ -2566,8 +2572,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 <p class="small">Окончания показаны с тематическими гласными там, где они входят в образец; в отдельных основах встречаются слоговые сонанты.</p>
+<p class="tcap"><span class="ie">б̣эро̄</span>: изъявительное наклонение</p>
 <table class="par verb">
-<caption><span class="ie">б̣эро̄</span>: изъявительное наклонение</caption>
 <thead><tr><th>Лицо</th><th>Настоящее</th><th>Имперфект</th><th>Будущее</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄</b></span></td><td><span class="ie">э́б̣эр<b>ом</b></span></td><td><span class="ie">б̣э́р<b>сё̄</b></span></td></tr>
@@ -2579,8 +2585,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap"><span class="ie">б̣эро̄</span>: косвенные наклонения</p>
 <table class="par verb">
-<caption><span class="ie">б̣эро̄</span>: косвенные наклонения</caption>
 <thead><tr><th>Лицо</th><th>Сослагательное</th><th>Желательное</th><th>Повелительное</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄</b></span></td><td><span class="ie">б̣эр<b>ойм</b></span></td><td>—</td></tr>
@@ -2592,8 +2598,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap"><span class="ie">б̣эро̄</span>: медиальный залог</p>
 <table class="par verb">
-<caption><span class="ie">б̣эро̄</span>: медиальный залог</caption>
 <thead><tr><th>Лицо</th><th>Медиальное наст.</th><th>Медиальный имперф.</th></tr></thead>
 <tbody>
 <tr><th>1 л. ед.</th><td><span class="ie">б̣эр<b>о̄р</b></span></td><td><span class="ie">б̣эр<b>а</b></span></td></tr>
@@ -2605,8 +2611,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 </tbody>
 </table>
 
+<p class="tcap"><span class="ie">эсми</span> «быть»</p>
 <table class="wide">
-<caption><span class="ie">эсми</span> «быть»</caption>
 <thead><tr><th>Лицо</th><th>Настоящее</th><th>Имперфект</th><th>Будущее</th><th>Желательное</th></tr></thead>
 <tbody>
 <tr><th>1 ед.</th><td><span class="ie">эсми</span></td><td><span class="ie">э̄съм</span></td><td><span class="ie">э́сё̄</span></td><td><span class="ie">се̄м</span></td></tr>
@@ -2644,8 +2650,8 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <h4>Урок 3</h4>
 
 <ol>
-<li><span class="ie">юго́м</span>, <span class="ie">трэес</span>, <span class="ie">ста̄́ё̄</span>, <span class="ie">алёс</span>, <span class="ie">ёс</span>, <span class="ie">я̄</span>, <span class="ie">тритёс</span>, <span class="ie">Де̄ус</span>, <span class="ie">приё́с</span>.</li>
-<li>В <span class="ie">алёс</span> и <span class="ie">тритёс</span> — <span class="ie">ё</span> [йо], в <span class="ie">Де̄ус</span> — долгое <span class="ie">е̄</span> [йэ̄], в <span class="ie">юго́м</span> — <span class="ie">ю</span> [йу].</li>
+<li><span class="ie">юго́м</span>, <span class="ie">трэес</span>, <span class="ie">ста̄́ё̄</span>, <span class="ie">алёс</span>, <span class="ie">ёс</span>, <span class="ie">я̄</span>, <span class="ie">тритёс</span>, <span class="ie">де̄ус</span>, <span class="ie">приё́с</span>.</li>
+<li>В <span class="ie">алёс</span> и <span class="ie">тритёс</span> — <span class="ie">ё</span> [йо], в <span class="ie">де̄ус</span> — долгое <span class="ie">е̄</span> [йэ̄], в <span class="ie">юго́м</span> — <span class="ie">ю</span> [йу].</li>
 <li><span class="ie">пәтэ̄́р</span>, <span class="ie">ма̄тэ̄́р</span>, <span class="ie">б̣ра̄тэ̄р</span>, <span class="ie">свэсо̄р</span>, <span class="ie">д̣угтэ̄́р</span>.</li>
 <li>Брат и отец. Женщина и мужчина. Большой дом.</li>
 </ol>
@@ -3086,7 +3092,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p class="de"><span class="ie">двэнос</span> <span class="lat">(dwenos)</span> <span class="gr">прил.</span> хороший, добрый <span class="par">◊ лат. bonus (стар. duenos)</span></p>
 <p class="de"><span class="ie">д̣вэрис</span> <span class="lat">(dhwéris)</span> <span class="gr">ж. (i)</span> дверь <span class="par">◊ ст.-сл. двьрь, лат. fores</span></p>
 <p class="de"><span class="ie">д̣г̣омо̄н</span> <span class="lat">(dhghómōn)</span> <span class="gr">м. (n)</span> человек <span class="par">◊ лат. homo</span></p>
-<p class="de"><span class="ie">Де̄ус</span> <span class="lat">(Djēus)</span> <span class="gr">м.</span> небо, бог неба <span class="par">◊ лат. Iuppiter, dies</span></p>
+<p class="de"><span class="ie">де̄ус</span> <span class="lat">(djēus)</span> <span class="gr">м.</span> небо, бог неба <span class="par">◊ лат. Iuppiter, dies</span></p>
 <p class="de"><span class="ie">д̣ж̣эси</span> <span class="lat">(dhghjési)</span> <span class="gr">нар.</span> вчера <span class="par">◊ лат. heri</span></p>
 <p class="de"><span class="ie">дивэ̄́</span> <span class="lat">(diwḗ)</span> <span class="gr">нар.</span> днём <span class="par">◊ лат. dies</span></p>
 <p class="de"><span class="ie">ди́до̄ми</span> <span class="lat">(dídōmi)</span> <span class="gr">гл., инф. <span class="ie">до̄тум</span></span> давать <span class="par">◊ ст.-сл. дати, лат. do, datum</span></p>
@@ -3572,7 +3578,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p class="de">бог — <span class="ie">дэйвос</span></p>
 <p class="de">богатый — <span class="ie">дэйвотс</span></p>
 <p class="de">богиня — <span class="ie">дэйвя</span></p>
-<p class="de">бог неба — <span class="ie">Де̄ус</span></p>
+<p class="de">бог неба — <span class="ie">де̄ус</span></p>
 <p class="de">более — <span class="ie">мэгис</span></p>
 <p class="de">болит — <span class="ie">а́г̣нутор</span></p>
 <p class="de">больше — <span class="ie">плэ̄йс</span></p>
@@ -3983,7 +3989,7 @@ a.app-ref:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; 
 <p class="de">наш — <span class="ie">но́стэрос</span></p>
 <p class="de">не — <span class="ie">нэ</span></p>
 <p class="de">не — <span class="ie">мэ̄</span></p>
-<p class="de">небо — <span class="ie">Де̄ус</span></p>
+<p class="de">небо — <span class="ie">де̄ус</span></p>
 <p class="de">небо — <span class="ie">кэ́мэлом</span></p>
 <p class="de">невестка — <span class="ie">снусо́с</span></p>
 <p class="de">некоторые — <span class="ie">эдкос, -ка̄, -код</span></p>

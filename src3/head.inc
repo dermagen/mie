@@ -50,6 +50,9 @@ h4 { font-size: 11pt; margin: 0.9em 0 0.35em 0; }
 /* Таблицы */
 table { border-collapse: collapse; margin: 0.6em 0 0.9em 0; font-size: 10pt; break-inside: avoid; page-break-inside: avoid; }
 caption { caption-side: top; text-align: left; font-weight: bold; padding: 0 0 0.25em 0; font-size: 10.5pt; }
+/* Подпись, вынесенная build.pl из таблицы: занимает ширину полосы, а не таблицы. */
+p.tcap { text-align: left; font-weight: bold; font-size: 10.5pt; margin: 0.6em 0 0.25em 0; hyphens: manual; -webkit-hyphens: manual; break-after: avoid; page-break-after: avoid; }
+p.tcap + table { margin-top: 0; }
 th, td { border: 0.6pt solid var(--rule); padding: 2.5pt 6pt; vertical-align: top; text-align: left; }
 thead th { background: var(--tint); font-family: "Calibri", "Arimo", "Arial", sans-serif; font-size: 9.5pt; }
 tbody th { font-weight: normal; font-family: "Calibri", "Arimo", "Arial", sans-serif; font-size: 9.5pt; background: #fafafa; white-space: nowrap; }

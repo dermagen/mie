@@ -13,8 +13,8 @@ if not defined GITPERL (
   echo Не найден perl.exe из Git для Windows. Установите Git или поправьте путь в %~nx0.
   exit /b 1
 )
-rem Скрипту нужен cygpath из той же папки Git.
-for %%P in ("%GITPERL%") do set "PATH=%%~dpP;%PATH%"
+rem Скрипту нужны cygpath из той же папки Git и pdftotext (Git\mingw64\bin) — для выравнивания разделов на нечётные страницы.
+for %%P in ("%GITPERL%") do set "PATH=%%~dpP;%%~dpP..\..\mingw64\bin;%PATH%"
 rem MSYS-Perl понимает только прямые слэши.
 set "SCRIPT=%HERE%pdf-6x9.pl"
 set "SCRIPT=%SCRIPT:\=/%"
