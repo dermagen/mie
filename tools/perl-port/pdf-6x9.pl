@@ -13,6 +13,10 @@ my $in  = $ARGV[0] // "$root/MIE-kurs3.html";
 my $out = $ARGV[1] // ($in =~ s/\.html$/-6x9.pdf/r);
 open my $h, '<:utf8', $in or die "$in: $!"; my $html = do { local $/; <$h> }; close $h;
 
+# Окончания и суффиксы (-ем, -m-) и «1-го» не рвутся после дефиса: за ним ставится U+2060.
+{ my ($hd, $bd) = $html =~ m{^(.*?</head>)(.*)$}s or die "нет </head>\n";
+  $bd =~ s{(?<=[\s>(«/*\d])-(?=\p{L})}{-\x{2060}}g; $html = $hd . $bd; }
+
 # Только локальные шрифты: ссылки на Google Fonts убираем.
 $html =~ s{<link\b[^>]*href=["']https://fonts\.(?:googleapis|gstatic)\.com[^"']*["'][^>]*>\s*}{}gi;
 my $css = <<'CSS';
@@ -40,7 +44,7 @@ my $css = <<'CSS';
   .title { padding-top: 30mm; }
   .title .t1 { font-size: 20pt; hyphens: none; }
   .title .t2 { font-size: 13pt; hyphens: none; }
-  .course-toc .toc { font-size: 8pt; }
+  .course-toc .toc { font-size: 7.6pt; }
   table { font-size: 8pt; }
   thead th, tbody th { font-size: 8pt; }
   th, td { padding: 2pt 3pt; }

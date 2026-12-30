@@ -1,8 +1,8 @@
 #!/usr/bin/perl
 # Перенос на Perl модулей, которые вызывает src3/build.pl через python3 (для машины без Python):
-#   working_to_miesl.parse + explicit_stress_renderer.to_new + правки src3/course_transcription.py,
+#   working_to_miesl.parse + explicit_stress_renderer.to_new + правки course_transcription.py из src3 или src4,
 #   src3/thin_display_accents.py (v3).
-# Использование (Git Bash):  PATH="$PWD/tools/perl-port:$PATH" perl src3/build.pl
+# Использование (Git Bash):  PATH="$PWD/tools/perl-port:$PATH" perl src3/build.pl  (или src4/build.pl)
 # Канонический конвейер — Python; при изменении .py-модулей этот файл нужно синхронизировать.
 use strict; use warnings; use utf8;
 use JSON::PP; use Unicode::Normalize qw(NFC NFD);
@@ -94,11 +94,15 @@ sub to_new {
   for my $x (@u) { my $s = $x->{t}; $s .= $ACUTE if $x->{nuc} && $x->{st}; $out .= $s }   # affix=True: акут всегда
   return $out;
 }
+# v4: разделительный ъ между согласной и йотированной гласной; включается флагом
+# HARD_SIGN_BEFORE_IOT = True в вызванном course_transcription.py (в src3 его нет).
+my $HARD_SIGN = 0;
 sub word {
   my ($s, $suffix) = @_;
   my $cap = $s =~ /^\^/;
   my $text = to_new(parse($s));
   if ($suffix) { $text =~ s/^(\|*)ѥ(\|*)(.)/$1 . ($3 eq 'н' ? 'ь' : 'ъ') . $2 . $3/e }
+  if ($HARD_SIGN) { $text =~ s/([бвгдзҫклмнпрстфх][\x{300}-\x{36f}]*)(\|*)(?=[еёюя])/$1$2ъ/g }
   if ($cap) { $text =~ s/^(\|*)(.)/$1\u$2/ }
   my @m = map { $_ eq '{' ? '<b>' : '</b>' } grep { /[{}]/ } split //, $s;
   my $cnt = () = $text =~ /\|/g; die "границы выделения потеряны: $s\n" unless $cnt == @m;
@@ -174,7 +178,8 @@ sub thin {
   print "Показ по §3.3: убрано $cnt избыточных акутов во всей книге, кроме урока 3.\n";
 }
 
-if (grep { /course_transcription\.py$/ } @ARGV) {
+if (my ($script) = grep { /course_transcription\.py$/ } @ARGV) {
+  if (open my $sh, '<', $script) { while (<$sh>) { $HARD_SIGN = 1 if /^HARD_SIGN_BEFORE_IOT\s*=\s*True/ } close $sh }
   my $json = JSON::PP->new->ascii(1); $| = 1;
   while (my $l = <STDIN>) {
     my $src = $json->decode($l);
